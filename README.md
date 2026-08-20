@@ -8,7 +8,7 @@ An ultra-lightweight CNN with attention mechanisms for Keyword Spotting (KWS) on
 
 ## Architecture
 
-![QANet-Lite Architecture](img/overall.jpg)
+![QANet-Lite Architecture](img/overall.png)
 
 ### Core Modules
 
