@@ -1,0 +1,64 @@
+# =============================================
+# Python & Virtual Environment
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.venv/
+*.egg-info/
+dist/
+build/
+
+# =============================================
+# Dữ liệu âm thanh & Dataset (nặng, tải lại được)
+# =============================================
+egs/speechcommands/data/
+datasets/
+*.wav
+*.mp3
+
+# File Numpy lớn (dataset đã xử lý / test set export)
+# Giữ lại các file .npy nhỏ nếu cần, chỉ ignore thư mục deploy
+deploy_package/*.npy
+
+# =============================================
+# Trọng số mô hình & Checkpoints (rất nặng)
+# =============================================
+*.pth
+*.pt
+*.ckpt
+*.pb
+pretrained_models/save_pretrained_mdl_here
+
+# ONNX models (xuất lại được từ .pth)
+egs/speechcommands/models_onnx/
+deploy_package/models_onnx/
+
+# =============================================
+# Kết quả thí nghiệm (tái tạo được bằng training)
+# =============================================
+egs/speechcommands/exp/
+*.pkl
+
+# =============================================
+# Logs huấn luyện
+# =============================================
+runs/
+logs/
+wandb/
+*.log
+log_*.txt
+
+# =============================================
+# IDE & OS
+# =============================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

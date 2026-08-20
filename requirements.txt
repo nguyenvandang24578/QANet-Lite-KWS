@@ -1,0 +1,11 @@
+llvmlite==0.38.0
+matplotlib==3.4.2
+numba==0.55.2
+numpy==1.21.6
+scikit-learn==0.24.2
+scipy==1.6.3
+timm==0.4.5
+wget==3.2
+zipp==3.4.1
+tqdm
+onnxruntime-gpu==1.16.3

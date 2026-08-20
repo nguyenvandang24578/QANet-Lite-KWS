@@ -1,0 +1,166 @@
+# QANet-Lite — Quad-Axial Lightweight Attention Network for Keyword Spotting
+
+[![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)]()
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.12+-EE4C2C.svg)]()
+
+An ultra-lightweight CNN with attention mechanisms for Keyword Spotting (KWS) on edge devices. QANet-Lite combines multi-axial feature extraction with Knowledge Distillation from an AST (Audio Spectrogram Transformer) teacher to achieve **95.62% accuracy** on Google Speech Commands V2 while maintaining a tiny parameter footprint suitable for real-time deployment on NVIDIA Jetson Nano.
+
+## Architecture
+
+![QANet-Lite Architecture](img/overall.jpg)
+
+### Core Modules
+
+**QuadAxialBlock** — 4 parallel branches with dynamic weighted fusion:
+
+| Branch | Operation | Purpose |
+|--------|-----------|---------|
+| Local | Depthwise Separable Conv 3×3 | Capture local spectrogram patterns |
+| Time | Conv 1×3 | Temporal feature extraction |
+| Frequency | Conv 3×1 | Frequency-band feature extraction |
+| Channel | CAM (Channel Attention Module) + 1×1 Conv | Channel-wise recalibration |
+
+A learned **softmax router** dynamically weights and fuses the 4 branches per sample.
+
+**CrossAxisDownsample** — Spatial reduction with cross-axis interaction:
+- Depthwise Separable Conv with stride=2 for downsampling
+- Cross-modulation between Time ↔ Frequency axes via gating
+
+### Network Stages
+
+```
+Input (B, 1, 128, 128) — Mel-Spectrogram
+    ├── Stage 1: QuadAxialBlock(1→32)   + CrossAxisDownsample(32→32)    → (B, 32, 64, 64)
+    ├── Stage 2: QuadAxialBlock(32→64)  + CrossAxisDownsample(64→64)    → (B, 64, 32, 32)
+    ├── Stage 3: QuadAxialBlock(64→96)  + CrossAxisDownsample(96→96)    → (B, 96, 16, 16)
+    ├── Stage 4: QuadAxialBlock(96→128) + CrossAxisDownsample(128→128)  → (B, 128, 8, 8)
+    └── Head: AdaptiveAvgPool → Dropout(0.3) → Linear(128→35)
+```
+
+### Knowledge Distillation
+
+| Component | Config |
+|-----------|--------|
+| Teacher | AST (base384, ~87M params) |
+| Alpha | 0.5 |
+| Temperature | 3.0 |
+| Loss | `(1-α) × CE(student, labels) + α × KL(student/T, teacher/T) × T²` |
+
+## Repository Structure
+
+```text
+├── src/                            # Core source code
+│   ├── models/
+│   │   ├── my_cnn.py               # QANet-Lite + ablation variant (no CAM)
+│   │   ├── ast_models.py           # AST teacher model
+│   │   └── benchmark_models.py     # ResNet18 & MobileNetV2 baselines
+│   ├── dataloader.py               # Audio → Mel-Fbank, SpecAugment, Mixup
+│   ├── run.py                      # Main entry point (arg parsing, model init)
+│   ├── traintest.py                # Standard training loop
+│   └── traintest_kd.py             # Knowledge Distillation training loop
+├── egs/speechcommands/             # Experiment workspace
+│   ├── run_sc.sh                   # Train AST teacher
+│   ├── run_cnn.sh                  # Train QANet-Lite from scratch
+│   ├── run_kd.sh                   # Train QANet-Lite via KD
+│   ├── run_nocbam.sh               # Ablation: without CBAM/CAM
+│   ├── run_benchmark.sh            # Train ResNet18 / MobileNetV2
+│   ├── prep_sc.py                  # Download & prepare Speech Commands V2
+│   ├── export_onnx.py              # Convert .pth → .onnx
+│   └── benchmark_laptop.py         # Host PC benchmarking
+├── deploy_package/                 # Edge deployment (Jetson Nano)
+│   ├── export_test_set.py          # Export test set to .npy
+│   └── benchmark_nano.py           # Latency, FPS, power evaluation
+├── measure_all.py                  # FLOPs & Params profiling
+└── pretrained_models/              # Pretrained weight storage
+```
+
+## Quick Start
+
+### 1. Environment Setup
+
+```bash
+conda create -n qanet python=3.9
+conda activate qanet
+pip install torch==1.8.1+cu111 torchvision==0.9.1+cu111 torchaudio==0.8.1 \
+    -f https://download.pytorch.org/whl/torch_stable.html
+pip install -r requirements.txt
+```
+
+### 2. Data Preparation
+
+```bash
+cd egs/speechcommands
+python prep_sc.py
+```
+
+### 3. Training
+
+```bash
+cd egs/speechcommands
+
+# Train AST teacher
+./run_sc.sh
+
+# Train QANet-Lite from scratch (baseline)
+./run_cnn.sh
+
+# Train QANet-Lite via Knowledge Distillation (AST → QANet-Lite)
+./run_kd.sh
+
+# Ablation study: without CAM
+./run_nocbam.sh
+
+# Benchmark baselines (ResNet18 / MobileNetV2)
+./run_benchmark.sh
+```
+
+### 4. Deployment
+
+**Export & package:**
+
+```bash
+# Export PyTorch → ONNX
+cd egs/speechcommands
+python export_onnx.py
+
+# Export test set to numpy
+cd ../../deploy_package
+python export_test_set.py
+
+# Copy ONNX models to deploy package
+cp -r ../egs/speechcommands/models_onnx ./
+```
+
+**Benchmark on host PC:**
+
+```bash
+cd egs/speechcommands
+python benchmark_laptop.py
+```
+
+**Benchmark on Jetson Nano:**
+
+```bash
+# Maximize performance
+sudo nvpmodel -m 0
+sudo jetson_clocks
+
+# Run evaluation
+cd deploy_package
+sudo python3 benchmark_nano.py
+```
+
+### 5. Measure FLOPs & Params
+
+```bash
+python measure_all.py
+```
+
+## Acknowledgements
+
+This project uses data-processing components from the [Audio Spectrogram Transformer (AST)](https://github.com/YuanGongND/ast) repository by Yuan Gong (MIT).
+
+## License
+
+[BSD 3-Clause License](LICENSE)
