@@ -46,6 +46,11 @@ try:
     from models.my_cnn import MyStudentCNN_nocam
 except ImportError:
     pass
+# Import model Ablation (NoLocal, NoTime, NoFreq)
+try:
+    from models.my_cnn import MyStudentCNN_nolocal, MyStudentCNN_notime, MyStudentCNN_nofreq
+except ImportError:
+    pass
 # ---------------------------------------------
 
 print("I am process %s, running on %s: starting (%s)" % (os.getpid(), os.uname()[1], time.asctime()))
@@ -161,6 +166,27 @@ elif args.model == 'my_cnn_nocam':
         audio_model = MyStudentCNN_nocam(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
     except NameError:
         audio_model = models.MyStudentCNN_nocam(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+
+elif args.model == 'my_cnn_nolocal':
+    print('now train my student cnn model WITHOUT Local branch (Ablation Study)')
+    try:
+        audio_model = MyStudentCNN_nolocal(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+    except NameError:
+        audio_model = models.MyStudentCNN_nolocal(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+
+elif args.model == 'my_cnn_notime':
+    print('now train my student cnn model WITHOUT Time branch (Ablation Study)')
+    try:
+        audio_model = MyStudentCNN_notime(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+    except NameError:
+        audio_model = models.MyStudentCNN_notime(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+
+elif args.model == 'my_cnn_nofreq':
+    print('now train my student cnn model WITHOUT Freq branch (Ablation Study)')
+    try:
+        audio_model = MyStudentCNN_nofreq(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+    except NameError:
+        audio_model = models.MyStudentCNN_nofreq(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
 
 # --- [NEW] BENCHMARK MODELS ---
 elif args.model == 'resnet18':

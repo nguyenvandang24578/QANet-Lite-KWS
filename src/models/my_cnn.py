@@ -365,6 +365,212 @@ class MyStudentCNN(nn.Module):
 
 
 # =====================================================================
+# MODULE A_NoLocal: Ablation — No Local branch
+# =====================================================================
+class TriAxialBlock_NoLocal(nn.Module):
+    def __init__(self, in_ch, out_ch, r=4):
+        super(TriAxialBlock_NoLocal, self).__init__()
+        safe_r = max(1, min(r, in_ch))
+
+        # Giữ: Time, Freq, Channel — Bỏ: Local
+        self.branch_time = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=(1, 3),
+                      padding=(0, 1), bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+        self.branch_freq = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=(3, 1),
+                      padding=(1, 0), bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+        self.branch_channel = nn.Sequential(
+            CAM(in_ch, r=safe_r),
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+
+        self.router = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Linear(in_ch, 3, bias=True)
+        )
+        self.residual = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch)
+        ) if in_ch != out_ch else nn.Identity()
+
+    def forward(self, x):
+        f_time = self.branch_time(x)
+        f_freq = self.branch_freq(x)
+        f_ch   = self.branch_channel(x)
+
+        w = torch.softmax(self.router(x), dim=1)
+        w = w.unsqueeze(-1).unsqueeze(-1).unsqueeze(-1)
+        branches = torch.stack([f_time, f_freq, f_ch], dim=1)
+        fused = (w * branches).sum(dim=1)
+        return fused + self.residual(x)
+
+
+# =====================================================================
+# MODULE A_NoTime: Ablation — No Time branch
+# =====================================================================
+class TriAxialBlock_NoTime(nn.Module):
+    def __init__(self, in_ch, out_ch, r=4):
+        super(TriAxialBlock_NoTime, self).__init__()
+        safe_r = max(1, min(r, in_ch))
+
+        # Giữ: Local, Freq, Channel — Bỏ: Time
+        self.branch_local = dw_sep_conv(in_ch, out_ch)
+        self.branch_freq = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=(3, 1),
+                      padding=(1, 0), bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+        self.branch_channel = nn.Sequential(
+            CAM(in_ch, r=safe_r),
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+
+        self.router = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Linear(in_ch, 3, bias=True)
+        )
+        self.residual = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch)
+        ) if in_ch != out_ch else nn.Identity()
+
+    def forward(self, x):
+        f_local = self.branch_local(x)
+        f_freq  = self.branch_freq(x)
+        f_ch    = self.branch_channel(x)
+
+        w = torch.softmax(self.router(x), dim=1)
+        w = w.unsqueeze(-1).unsqueeze(-1).unsqueeze(-1)
+        branches = torch.stack([f_local, f_freq, f_ch], dim=1)
+        fused = (w * branches).sum(dim=1)
+        return fused + self.residual(x)
+
+
+# =====================================================================
+# MODULE A_NoFreq: Ablation — No Freq branch
+# =====================================================================
+class TriAxialBlock_NoFreq(nn.Module):
+    def __init__(self, in_ch, out_ch, r=4):
+        super(TriAxialBlock_NoFreq, self).__init__()
+        safe_r = max(1, min(r, in_ch))
+
+        # Giữ: Local, Time, Channel — Bỏ: Freq
+        self.branch_local = dw_sep_conv(in_ch, out_ch)
+        self.branch_time = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=(1, 3),
+                      padding=(0, 1), bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+        self.branch_channel = nn.Sequential(
+            CAM(in_ch, r=safe_r),
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True)
+        )
+
+        self.router = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Linear(in_ch, 3, bias=True)
+        )
+        self.residual = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch)
+        ) if in_ch != out_ch else nn.Identity()
+
+    def forward(self, x):
+        f_local = self.branch_local(x)
+        f_time  = self.branch_time(x)
+        f_ch    = self.branch_channel(x)
+
+        w = torch.softmax(self.router(x), dim=1)
+        w = w.unsqueeze(-1).unsqueeze(-1).unsqueeze(-1)
+        branches = torch.stack([f_local, f_time, f_ch], dim=1)
+        fused = (w * branches).sum(dim=1)
+        return fused + self.residual(x)
+
+
+# =====================================================================
+# Ablation Models: w/o Local, w/o Time, w/o Freq
+# Cùng kiến trúc 3 stages như MyStudentCNN, chỉ thay QuadAxialBlock
+# =====================================================================
+class MyStudentCNN_nolocal(nn.Module):
+    """Ablation: Remove Local (DW Sep 3×3) branch"""
+    def __init__(self, label_dim=35, input_tdim=128, input_fdim=128,
+                 imagenet_pretrain=False):
+        super(MyStudentCNN_nolocal, self).__init__()
+        self.A1 = TriAxialBlock_NoLocal(1,  32)
+        self.B1 = CrossAxisDownsample(32, 32)
+        self.A2 = TriAxialBlock_NoLocal(32, 64)
+        self.B2 = CrossAxisDownsample(64, 64)
+        self.A3 = TriAxialBlock_NoLocal(64, 96)
+        self.B3 = CrossAxisDownsample(96, 96)
+        self.head = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Dropout(0.3), nn.Linear(96, label_dim)
+        )
+
+    def forward(self, x):
+        if x.ndim == 3: x = x.unsqueeze(1)
+        x = self.B1(self.A1(x))
+        x = self.B2(self.A2(x))
+        x = self.B3(self.A3(x))
+        return self.head(x)
+
+
+class MyStudentCNN_notime(nn.Module):
+    """Ablation: Remove Time axis (1×3) branch"""
+    def __init__(self, label_dim=35, input_tdim=128, input_fdim=128,
+                 imagenet_pretrain=False):
+        super(MyStudentCNN_notime, self).__init__()
+        self.A1 = TriAxialBlock_NoTime(1,  32)
+        self.B1 = CrossAxisDownsample(32, 32)
+        self.A2 = TriAxialBlock_NoTime(32, 64)
+        self.B2 = CrossAxisDownsample(64, 64)
+        self.A3 = TriAxialBlock_NoTime(64, 96)
+        self.B3 = CrossAxisDownsample(96, 96)
+        self.head = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Dropout(0.3), nn.Linear(96, label_dim)
+        )
+
+    def forward(self, x):
+        if x.ndim == 3: x = x.unsqueeze(1)
+        x = self.B1(self.A1(x))
+        x = self.B2(self.A2(x))
+        x = self.B3(self.A3(x))
+        return self.head(x)
+
+
+class MyStudentCNN_nofreq(nn.Module):
+    """Ablation: Remove Freq axis (3×1) branch"""
+    def __init__(self, label_dim=35, input_tdim=128, input_fdim=128,
+                 imagenet_pretrain=False):
+        super(MyStudentCNN_nofreq, self).__init__()
+        self.A1 = TriAxialBlock_NoFreq(1,  32)
+        self.B1 = CrossAxisDownsample(32, 32)
+        self.A2 = TriAxialBlock_NoFreq(32, 64)
+        self.B2 = CrossAxisDownsample(64, 64)
+        self.A3 = TriAxialBlock_NoFreq(64, 96)
+        self.B3 = CrossAxisDownsample(96, 96)
+        self.head = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+            nn.Dropout(0.3), nn.Linear(96, label_dim)
+        )
+
+    def forward(self, x):
+        if x.ndim == 3: x = x.unsqueeze(1)
+        x = self.B1(self.A1(x))
+        x = self.B2(self.A2(x))
+        x = self.B3(self.A3(x))
+        return self.head(x)
+
+
+# =====================================================================
 # Quick test + đếm params chi tiết
 # =====================================================================
 if __name__ == "__main__":
