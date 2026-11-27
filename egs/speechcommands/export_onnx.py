@@ -29,6 +29,7 @@ sys.path.insert(0, SRC_DIR)
 # ==============================================================================
 try:
     from models.my_cnn import MyStudentCNN
+    from models.qanet_v2 import QANetLiteV2
     from models.benchmark_models import ResNet18Audio, MobileNetV2Audio
     from models.ast_models import ASTModel
 except ImportError as e:
@@ -78,6 +79,14 @@ if __name__ == '__main__':
     os.makedirs('models_onnx', exist_ok=True)
     
     models_to_convert = [
+        # QANet-Lite v2 (KD and scratch, seed 0)
+        (QANetLiteV2(label_dim=35),
+         './exp/v2-kd-qanet_v2-s0/models/best_audio_model.pth',
+         'models_onnx/qanet_v2_kd.onnx'),
+        (QANetLiteV2(label_dim=35),
+         './exp/v2-scratch-qanet_v2-s0/models/best_audio_model.pth',
+         'models_onnx/qanet_v2_scratch.onnx'),
+
         # Custom CNN V1 (Knowledge Distillation)
         (MyStudentCNN(label_dim=35), 
          './exp/student-custom-KD-Distillation/models/best_audio_model.pth', 

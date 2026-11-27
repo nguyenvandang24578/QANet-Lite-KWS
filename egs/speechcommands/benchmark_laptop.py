@@ -116,6 +116,8 @@ if __name__ == "__main__":
     # --- RUN BENCHMARK ---
     model_dir = "models_onnx"
     models_to_test = [
+        "qanet_v2_kd.onnx",
+        "qanet_v2_scratch.onnx",
         "custom_cnn_cross_kd.onnx",
         "custom_cnn_v1_kd.onnx",
         "custom_cnn_v1_scratch.onnx",

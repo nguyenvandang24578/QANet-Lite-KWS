@@ -6,6 +6,7 @@
 # @File    : run.py
 # Modified by [Dao Tuan Dat Vo] in 2026 for the MicroKWS-Net project.
 import argparse
+import random
 import os
 import ast
 import pickle
@@ -100,8 +101,16 @@ parser.add_argument('--wa_end', type=int, default=5, help="which epoch to end we
 # --- KD PARAMETERS (NEW) ---
 parser.add_argument("--kd_train", type=ast.literal_eval, default='False', help="enable knowledge distillation training")
 parser.add_argument("--teacher_path", type=str, default='', help="path to teacher checkpoint")
+parser.add_argument("--seed", type=int, default=None, help="random seed (python/numpy/torch) for reproducible runs")
 
 args = parser.parse_args()
+
+if args.seed is not None:
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
+    print(f"Using random seed {args.seed}")
 
 # --- DATA LOADER CONFIGURATION (Common for all models) ---
 audio_conf = {'num_mel_bins': 128, 'target_length': args.audio_length, 'freqm': args.freqm, 'timem': args.timem, 'mixup': args.mixup, 'dataset': args.dataset, 'mode':'train', 'mean':args.dataset_mean, 'std':args.dataset_std,
@@ -175,6 +184,11 @@ elif args.model == 'my_cnn_nofreq':
         audio_model = MyStudentCNN_nofreq(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
     except NameError:
         audio_model = models.MyStudentCNN_nofreq(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
+
+# --- QANet-Lite v2 (full model + ablations, see src/models/qanet_v2.py) ---
+elif args.model in models.V2_MODELS:
+    print(f'now train QANet-Lite v2: {args.model}')
+    audio_model = models.V2_MODELS[args.model](label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
 
 # --- [NEW] BENCHMARK MODELS ---
 elif args.model == 'resnet18':

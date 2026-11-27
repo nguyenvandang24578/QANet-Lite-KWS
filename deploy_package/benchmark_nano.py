@@ -12,6 +12,8 @@ from tqdm import tqdm
 # ==========================================
 MODELS_DIR = "models_onnx"
 MODELS_TO_TEST = [
+    "qanet_v2_kd.onnx",
+    "qanet_v2_scratch.onnx",
     "custom_cnn_v1_kd.onnx", 
     "custom_cnn_v1_scratch.onnx",
     "resnet18.onnx",

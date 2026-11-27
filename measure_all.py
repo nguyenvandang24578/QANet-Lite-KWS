@@ -8,6 +8,7 @@ sys.path.append('./src')
 
 from models.my_cnn import MyStudentCNN
 from models.benchmark_models import ResNet18Audio, MobileNetV2Audio
+from models.qanet_v2 import QANetLiteV2
 
 def measure(model, name):
     device = torch.device('cpu')
@@ -35,7 +36,8 @@ print("="*55)
 
 # 1. Custom Lightweight Model (Ensure configuration matches the training setup)
 my_model = MyStudentCNN(label_dim=35)
-measure(my_model, "Ours (Custom CNN)")
+measure(my_model, "QANet-Lite v1")
+measure(QANetLiteV2(label_dim=35), "QANet-Lite v2")
 
 # 2. ResNet-18 Benchmark Baseline
 r18 = ResNet18Audio(label_dim=35, pretrained=False)

@@ -8,3 +8,4 @@
 from .ast_models import *
 from .my_cnn import *
 from .benchmark_models import *
+from .qanet_v2 import *
