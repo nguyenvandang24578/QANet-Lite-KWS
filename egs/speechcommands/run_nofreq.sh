@@ -3,7 +3,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH -c 4
 #SBATCH -n 1
-#SBATCH --job-name="nofreq"
+#SBATCH --job-name="kd-nofreq"
 #SBATCH --output=./log_nofreq_%j.txt
 
 set -x
@@ -12,6 +12,7 @@ export TORCH_HOME=../../pretrained_models
 # --- ABLATION STUDY: w/o Freq branch ---
 model=my_cnn_nofreq
 dataset=speechcommands
+teacher_checkpoint=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth   # same frozen AST teacher as run_kd.sh
 imagenetpretrain=False
 audiosetpretrain=False
 bal=none
@@ -46,7 +47,7 @@ val_data=./data/datafiles/speechcommand_valid_data.json
 eval_data=./data/datafiles/speechcommand_eval_data.json
 
 # --- OUTPUT DIRECTORY SETUP ---
-exp_dir=./exp/student-cnn-nofreq-lr${lr}-b${batch_size}
+exp_dir=./exp/kd-nofreq-lr${lr}-b${batch_size}
 
 if [ -d $exp_dir ]; then
   echo 'Experiment directory already exists.'
@@ -62,4 +63,7 @@ CUDA_CACHE_DISABLE=1 python -W ignore ../../src/run.py --model ${model} --datase
 --dataset_mean ${dataset_mean} --dataset_std ${dataset_std} --audio_length ${audio_length} --noise ${noise} \
 --metrics ${metrics} --loss ${loss} --warmup ${warmup} --lrscheduler_start ${lrscheduler_start} --lrscheduler_step ${lrscheduler_step} --lrscheduler_decay ${lrscheduler_decay} \
 --tstride $tstride --fstride $fstride --imagenet_pretrain $imagenetpretrain --audioset_pretrain $audiosetpretrain \
---num-workers 4 | tee $exp_dir/log.txt
+--num-workers 4 \
+--kd_train True \
+--teacher_path ${teacher_checkpoint} \
+| tee $exp_dir/log.txt

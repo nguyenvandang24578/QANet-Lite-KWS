@@ -334,15 +334,15 @@ class MyStudentCNN(nn.Module):
         self.A3 = QuadAxialBlock(64, 96)
         self.B3 = CrossAxisDownsample(96, 96)
         # Output: (B, 96, 16, 16)
-        self.A4 = QuadAxialBlock(96, 128)
-        self.B4 = CrossAxisDownsample(128, 128)
+        # self.A4 = QuadAxialBlock(96, 128)
+        # self.B4 = CrossAxisDownsample(128, 128)
         # ── Classification Head (đơn giản hơn) ───────────────────────
         # Bỏ lớp Linear trung gian 128→64, dùng thẳng 96→35
         self.head = nn.Sequential(
             nn.AdaptiveAvgPool2d(1),    # (B, 96, 1, 1)
             nn.Flatten(),               # (B, 96)
             nn.Dropout(0.3),
-            nn.Linear(128, num_classes)  # (B, 35)
+            nn.Linear(96, num_classes)  # (B, 35)
         )
 
     def forward(self, x):
@@ -357,10 +357,6 @@ class MyStudentCNN(nn.Module):
 
         x = self.A3(x)
         x = self.B3(x)        
-        
-        x = self.A4(x)
-        x = self.B4(x)
-
         return self.head(x)
 
 

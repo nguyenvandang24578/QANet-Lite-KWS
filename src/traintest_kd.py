@@ -7,6 +7,7 @@ import os
 import datetime
 sys.path.append(os.path.dirname(os.path.dirname(sys.path[0])))
 from utilities import *
+from utilities.losses import cross_entropy_with_targets
 import time
 import torch
 from torch import nn
@@ -54,7 +55,7 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
     
     # Loss function for learning from the Teacher (Soft targets)
     distill_loss_fn = nn.KLDivLoss(reduction='batchmean')
-    # Loss function for learning from True Labels (Hard targets) - CNN uses CrossEntropy
+    # Mark the supervised objective as CE for validation; preserve Mixup targets below.
     student_loss_fn = nn.CrossEntropyLoss()
     
     args.loss_fn = student_loss_fn # Save for the validation phase
@@ -109,9 +110,8 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
 
                 # --- C. CALCULATE LOSS (KD CORE) ---
                 
-                # 1. Hard Loss: Student vs True Labels
-                # Student CNN outputs logits, Labels are expected as class indices
-                loss_hard = student_loss_fn(student_output, torch.argmax(labels.long(), axis=1) if labels.ndim > 1 else labels.long())
+                # 1. Supervised loss: preserve one-hot or soft Mixup labels.
+                loss_supervised = cross_entropy_with_targets(student_output, labels)
 
                 # 2. Soft Loss: Student vs Teacher (Distilled Knowledge)
                 # KLDivLoss requirements: 
@@ -123,7 +123,7 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
                 ) * (temp * temp) # Multiply by T^2 to scale gradients appropriately
 
                 # Total Loss combination
-                loss = (1. - alpha) * loss_hard + alpha * loss_soft
+                loss = (1. - alpha) * loss_supervised + alpha * loss_soft
 
             # --- D. BACKPROPAGATION ---
             scaler.scale(loss).backward()
@@ -163,8 +163,8 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
             torch.save(audio_model.state_dict(), "%s/models/best_audio_model.pth" % (exp_dir))
             print(f"Found new best model: {best_acc:.4f} at epoch {epoch}")
 
-        # Save Epoch Checkpoint
-        torch.save(audio_model.state_dict(), "%s/models/student_kd_epoch%d.pth" % (exp_dir, epoch))
+        # Save only the latest checkpoint (overwritten each epoch) to avoid ~100 files per run
+        torch.save(audio_model.state_dict(), "%s/models/student_kd_last.pth" % (exp_dir))
 
         scheduler.step()
         print('Epoch-{0} lr: {1}'.format(epoch, optimizer.param_groups[0]['lr']))
@@ -208,14 +208,8 @@ def validate(audio_model, val_loader, args, epoch):
             A_predictions.append(predictions)
             A_targets.append(labels.to('cpu').detach())
 
-            # Compute Valid Loss
-            # Convert one-hot labels to Long (Indices) for CrossEntropyLoss compatibility
-            if labels.ndim > 1:
-                target_idx = torch.argmax(labels.long(), axis=1)
-            else:
-                target_idx = labels.long()
-                
-            loss = args.loss_fn(audio_output, target_idx)
+            # Compute loss from logits, keeping the target distribution intact.
+            loss = cross_entropy_with_targets(audio_output, labels)
             A_loss.append(loss.to('cpu').detach())
 
             batch_time.update(time.time() - end)

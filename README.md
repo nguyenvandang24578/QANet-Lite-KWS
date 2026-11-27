@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)]()
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.12+-EE4C2C.svg)]()
 
-An ultra-lightweight CNN with attention mechanisms for Keyword Spotting (KWS) on edge devices. QANet-Lite combines multi-axial feature extraction with Knowledge Distillation from an AST (Audio Spectrogram Transformer) teacher to achieve **95.62% accuracy** on Google Speech Commands V2 while maintaining a tiny parameter footprint suitable for real-time deployment on NVIDIA Jetson Nano.
+An ultra-lightweight CNN with attention mechanisms for Keyword Spotting (KWS) on edge devices. QANet-Lite combines multi-axial feature extraction with Knowledge Distillation from an AST (Audio Spectrogram Transformer) teacher to achieve **95.69% accuracy** on Google Speech Commands V2 with only **0.16M parameters (0.64 MB)**, a footprint suitable for real-time deployment on NVIDIA Jetson Nano.
 
 ## Architecture
 
@@ -34,8 +34,7 @@ Input (B, 1, 128, 128) — Mel-Spectrogram
     ├── Stage 1: QuadAxialBlock(1→32)   + CrossAxisDownsample(32→32)    → (B, 32, 64, 64)
     ├── Stage 2: QuadAxialBlock(32→64)  + CrossAxisDownsample(64→64)    → (B, 64, 32, 32)
     ├── Stage 3: QuadAxialBlock(64→96)  + CrossAxisDownsample(96→96)    → (B, 96, 16, 16)
-    ├── Stage 4: QuadAxialBlock(96→128) + CrossAxisDownsample(128→128)  → (B, 128, 8, 8)
-    └── Head: AdaptiveAvgPool → Dropout(0.3) → Linear(128→35)
+    └── Head: AdaptiveAvgPool → Dropout(0.3) → Linear(96→35)
 ```
 
 ### Knowledge Distillation
@@ -63,7 +62,11 @@ Input (B, 1, 128, 128) — Mel-Spectrogram
 │   ├── run_sc.sh                   # Train AST teacher
 │   ├── run_cnn.sh                  # Train QANet-Lite from scratch
 │   ├── run_kd.sh                   # Train QANet-Lite via KD
-│   ├── run_nocbam.sh               # Ablation: without CBAM/CAM
+│   ├── run_nocam.sh                # Ablation (KD): without CAM branch
+│   ├── run_nolocal.sh              # Ablation (KD): without Local branch
+│   ├── run_notime.sh               # Ablation (KD): without Time branch
+│   ├── run_nofreq.sh               # Ablation (KD): without Freq branch
+│   ├── run_rerun_all.sh            # Scratch + KD + 4 ablations in one go
 │   ├── run_benchmark.sh            # Train ResNet18 / MobileNetV2
 │   ├── prep_sc.py                  # Download & prepare Speech Commands V2
 │   ├── export_onnx.py              # Convert .pth → .onnx
@@ -108,8 +111,14 @@ cd egs/speechcommands
 # Train QANet-Lite via Knowledge Distillation (AST → QANet-Lite)
 ./run_kd.sh
 
-# Ablation study: without CAM
-./run_nocbam.sh
+# Ablation study (same KD recipe as the full model)
+./run_nocam.sh
+./run_nolocal.sh
+./run_notime.sh
+./run_nofreq.sh
+
+# Or run scratch + KD + all ablations sequentially
+./run_rerun_all.sh
 
 # Benchmark baselines (ResNet18 / MobileNetV2)
 ./run_benchmark.sh

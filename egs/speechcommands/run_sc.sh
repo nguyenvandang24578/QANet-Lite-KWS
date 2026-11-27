@@ -44,11 +44,11 @@ lrscheduler_decay=0.85
 tr_data=./data/datafiles/speechcommand_train_data.json
 val_data=./data/datafiles/speechcommand_valid_data.json
 eval_data=./data/datafiles/speechcommand_eval_data.json
-exp_dir=./exp/test-${dataset}-f$fstride-t$tstride-p$imagenetpretrain-b$batch_size-lr${lr}-decoupe-astmodel
+exp_dir=./exp/test-${dataset}-f$fstride-t$tstride-p$imagenetpretrain-b$batch_size-lr${lr}-decoupe
 
-if [ -d $exp_dir ]; then
-  echo 'exp exist'
-#  exit
+if [ -f $exp_dir/models/best_audio_model.pth ]; then
+  echo "Teacher already exists at $exp_dir - refusing to overwrite. Remove it manually to retrain."
+  exit 1
 fi
 mkdir -p $exp_dir
 

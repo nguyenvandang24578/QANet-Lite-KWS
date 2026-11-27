@@ -4,7 +4,7 @@
 #SBATCH -c 4
 #SBATCH -n 1
 #SBATCH --mem=48000
-#SBATCH --job-name="kd-v1-100"          # Job name for the SLURM cluster
+#SBATCH --job-name="kd-full"          # Job name for the SLURM cluster
 #SBATCH --output=./log_kd_v1_100_%j.txt # Output log file pattern
 
 set -x
@@ -33,7 +33,7 @@ mixup=0.5
 
 # --- DEDICATED EXPERIMENT DIRECTORY ---
 # Distinct folder name to prevent overwriting previous baselines
-exp_dir=./exp/student-V1-KD-100ep-4block
+exp_dir=./exp/kd-full-lr${lr}-b${batch_size}
 
 if [ -d $exp_dir ]; then
   echo 'Experiment directory already exists.'

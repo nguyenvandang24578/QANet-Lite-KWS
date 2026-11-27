@@ -37,11 +37,6 @@ try:
 except ImportError:
     pass
 
-# Import model Ablation (Không có CBAM)
-try:
-    from models.my_cnn import MyStudentCNN_NoCBAM
-except ImportError:
-    pass
 try:
     from models.my_cnn import MyStudentCNN_nocam
 except ImportError:
@@ -153,13 +148,6 @@ elif args.model == 'my_cnn_v2':
     # Model V2 only takes num_classes, it does NOT take input_tdim/fdim
     audio_model = MyCNN_V2(num_classes=args.n_class)
 
-# --- [NEW] MODEL ABLATION (No CBAM) ---
-elif args.model == 'my_cnn_nocbam':
-    print('now train my student cnn model WITHOUT CBAM (Ablation Study)')
-    try:
-        audio_model = MyStudentCNN_NoCBAM(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
-    except NameError:
-        audio_model = models.MyStudentCNN_NoCBAM(label_dim=args.n_class, input_tdim=args.audio_length, input_fdim=128)
 elif args.model == 'my_cnn_nocam':
     print('now train my student cnn model WITHOUT CAM (Ablation Study)')
     try:
@@ -257,6 +245,8 @@ if args.kd_train == True:
                                     audioset_pretrain=False, model_size='base384')
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if not os.path.isfile(args.teacher_path):
+        raise FileNotFoundError(f"Teacher checkpoint not found: {args.teacher_path}")
     sd = torch.load(args.teacher_path, map_location=device)
     
     # Handle 'module.' key if the teacher was trained using DataParallel
@@ -266,7 +256,8 @@ if args.kd_train == True:
             new_sd[k[7:]] = v
         else:
             new_sd[k] = v
-    teacher_model.load_state_dict(new_sd, strict=False) # strict=False for better safety
+    # strict=True: a key mismatch must fail loudly instead of silently distilling from a random teacher
+    teacher_model.load_state_dict(new_sd, strict=True)
     
     # 2. Call KD train function
     train_kd(audio_model, teacher_model, train_loader, val_loader, args)
@@ -287,7 +278,10 @@ if args.dataset == 'speechcommands':
     # Only fallback to the last epoch model if the best model is not found
     if not os.path.exists(best_path):
         print(f"Warning: {best_path} not found. Trying epoch checkpoint...")
-        best_path = args.exp_dir + f'/models/student_kd_epoch{args.n_epochs}.pth'
+        if args.kd_train == True:
+            best_path = args.exp_dir + '/models/student_kd_last.pth'
+        else:
+            best_path = args.exp_dir + f'/models/audio_model.{args.n_epochs}.pth'
 
     print(f"Loading best model for eval: {best_path}")
     if os.path.exists(best_path):
@@ -297,7 +291,7 @@ if args.dataset == 'speechcommands':
         if not isinstance(audio_model, torch.nn.DataParallel):
             audio_model = torch.nn.DataParallel(audio_model)
         
-        audio_model.load_state_dict(sd, strict=False) # Add strict=False
+        audio_model.load_state_dict(sd, strict=True)
 
         # best model on the validation set
         stats, _ = validate(audio_model, val_loader, args, 'valid_set')

@@ -10,6 +10,7 @@ import os
 import datetime
 sys.path.append(os.path.dirname(os.path.dirname(sys.path[0])))
 from utilities import *
+from utilities.losses import cross_entropy_with_targets
 import time
 import torch
 from torch import nn
@@ -127,7 +128,7 @@ def train(audio_model, train_loader, test_loader, args):
             with autocast():
                 audio_output = audio_model(audio_input)
                 if isinstance(loss_fn, torch.nn.CrossEntropyLoss):
-                    loss = loss_fn(audio_output, torch.argmax(labels.long(), axis=1))
+                    loss = cross_entropy_with_targets(audio_output, labels)
                 else:
                     loss = loss_fn(audio_output, labels)
 
@@ -296,8 +297,11 @@ def validate(audio_model, val_loader, args, epoch):
 
             # compute output
             audio_output = audio_model(audio_input)
-            audio_output = torch.sigmoid(audio_output)
-            predictions = audio_output.to('cpu').detach()
+            if isinstance(args.loss_fn, torch.nn.CrossEntropyLoss):
+                predictions = torch.softmax(audio_output, dim=1)
+            else:
+                predictions = torch.sigmoid(audio_output)
+            predictions = predictions.to('cpu').detach()
 
             A_predictions.append(predictions)
             A_targets.append(labels)
@@ -305,7 +309,7 @@ def validate(audio_model, val_loader, args, epoch):
             # compute the loss
             labels = labels.to(device)
             if isinstance(args.loss_fn, torch.nn.CrossEntropyLoss):
-                loss = args.loss_fn(audio_output, torch.argmax(labels.long(), axis=1))
+                loss = cross_entropy_with_targets(audio_output, labels)
             else:
                 loss = args.loss_fn(audio_output, labels)
             A_loss.append(loss.to('cpu').detach())

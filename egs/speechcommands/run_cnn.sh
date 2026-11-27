@@ -49,7 +49,7 @@ eval_data=./data/datafiles/speechcommand_eval_data.json
 
 # --- OUTPUT DIRECTORY SETUP ---
 # Dedicated directory to prevent overwriting other experiment logs
-exp_dir=./exp/student-cnn-baseline-lr${lr}-b${batch_size}
+exp_dir=./exp/scratch-full-lr${lr}-b${batch_size}
 
 if [ -d $exp_dir ]; then
   echo 'Experiment directory already exists.'
