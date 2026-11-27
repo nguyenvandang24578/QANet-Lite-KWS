@@ -20,7 +20,7 @@ seed=${3:-0}
 teacher_checkpoint=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
 dataset=speechcommands
 lr=0.001
-epoch=100
+epoch=${EPOCHS:-100}   # override for a quick smoke test: EPOCHS=1 bash run_v2.sh ...
 batch_size=64
 freqm=24
 timem=24
@@ -28,6 +28,7 @@ mixup=0.5
 
 if [ "$kd" == "True" ]; then tag=kd; else tag=scratch; fi
 exp_dir=./exp/v2-${tag}-${model}-s${seed}
+if [ "$epoch" != "100" ]; then exp_dir=./exp/smoke-${tag}-${model}-e${epoch}; fi   # keep smoke tests out of the results
 
 if [ -f $exp_dir/eval_result.csv ]; then
   echo "Already finished: $exp_dir (delete it to re-run)"; exit 0
