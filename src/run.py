@@ -115,6 +115,7 @@ parser.add_argument("--teacher_path", type=str, default='', help="path to teache
 parser.add_argument("--seed", type=int, default=None, help="random seed (python/numpy/torch) for reproducible runs")
 parser.add_argument("--kd_alpha", type=float, default=0.5, help="KD: weight of the distillation (soft) loss")
 parser.add_argument("--kd_temp", type=float, default=3.0, help="KD: softmax temperature")
+parser.add_argument("--kd_ls", type=ast.literal_eval, default=False, help="KD: logit standardization of teacher and student logits")
 parser.add_argument("--lr_sched", type=str, default="multistep", choices=["multistep", "cosine"], help="per-epoch LR schedule")
 
 args = parser.parse_args()

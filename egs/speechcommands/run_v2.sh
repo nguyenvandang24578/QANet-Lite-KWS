@@ -20,6 +20,7 @@ seed=${3:-0}
 kd_alpha=${KD_ALPHA:-0.5}   # override: KD_ALPHA=0.3 bash run_v2.sh ...
 kd_temp=${KD_TEMP:-3.0}     # override: KD_TEMP=1.0 bash run_v2.sh ...
 lr_sched=${LR_SCHED:-multistep}   # override: LR_SCHED=cosine bash run_v2.sh ...
+if [ "${KD_LS:-0}" == "1" ]; then kd_ls=True; else kd_ls=False; fi   # KD_LS=1: logit standardization
 
 teacher_checkpoint=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
 dataset=speechcommands
@@ -34,6 +35,7 @@ if [ "$kd" == "True" ]; then tag=kd; else tag=scratch; fi
 # v2 final = stride-1 stem (variant A). 'v2b-*' dirs are from the abandoned stride-2 default.
 exp_dir=./exp/v2-${tag}-${model}-s${seed}
 if [ "$kd" == "True" ] && { [ "$kd_alpha" != "0.5" ] || [ "$kd_temp" != "3.0" ]; }; then exp_dir=${exp_dir}-a${kd_alpha}-T${kd_temp}; fi
+if [ "$kd" == "True" ] && [ "$kd_ls" == "True" ]; then exp_dir=${exp_dir}-ls; fi
 if [ "$lr_sched" != "multistep" ]; then exp_dir=${exp_dir}-${lr_sched}; fi
 if [ "$epoch" != "100" ]; then exp_dir=./exp/smoke-${tag}-${model}-e${epoch}; fi   # keep smoke tests out of the results
 
@@ -58,6 +60,7 @@ CUDA_CACHE_DISABLE=1 python -W ignore ../../src/run.py --model ${model} --datase
 --seed ${seed} \
 --kd_alpha ${kd_alpha} --kd_temp ${kd_temp} \
 --lr_sched ${lr_sched} \
+--kd_ls ${kd_ls} \
 --kd_train ${kd} \
 --teacher_path ${teacher_checkpoint} \
 | tee $exp_dir/log.txt

@@ -18,6 +18,14 @@ from torch.cuda.amp import autocast, GradScaler
 import torch.nn.functional as F
 from tqdm import tqdm
 
+def standardize_logits(z, eps=1e-7):
+    """Logit standardization (Sun et al., CVPR 2024): per-sample z-score of the logits.
+    Removes the scale/offset mismatch between a BCE-trained teacher and a CE-trained
+    student so that only the *shape* of the logit vector is distilled."""
+    z = z.float()
+    return (z - z.mean(dim=1, keepdim=True)) / (z.std(dim=1, keepdim=True) + eps)
+
+
 def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print('Running Knowledge Distillation on ' + str(device))
@@ -52,7 +60,8 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
     alpha = getattr(args, 'kd_alpha', 0.5)   # weight of the distillation term
     temp = getattr(args, 'kd_temp', 3.0)     # softmax temperature
     
-    print(f'KD Configuration: Alpha={alpha}, Temperature={temp}')
+    use_ls = bool(getattr(args, 'kd_ls', False))
+    print(f'KD Configuration: Alpha={alpha}, Temperature={temp}, LogitStandardization={use_ls}')
     
     # Loss function for learning from the Teacher (Soft targets)
     distill_loss_fn = nn.KLDivLoss(reduction='batchmean')
@@ -118,9 +127,11 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
                 # KLDivLoss requirements: 
                 #   - Input (Student): LogSoftmax
                 #   - Target (Teacher): Softmax (Probabilities)
+                s_logits = standardize_logits(student_output) if use_ls else student_output
+                t_logits = standardize_logits(teacher_output) if use_ls else teacher_output
                 loss_soft = distill_loss_fn(
-                    F.log_softmax(student_output / temp, dim=1),
-                    F.softmax(teacher_output / temp, dim=1)
+                    F.log_softmax(s_logits / temp, dim=1),
+                    F.softmax(t_logits / temp, dim=1)
                 ) * (temp * temp) # Multiply by T^2 to scale gradients appropriately
 
                 # Total Loss combination
