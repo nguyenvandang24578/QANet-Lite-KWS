@@ -1,0 +1,14 @@
+# Environment for aarch64 + CUDA 13 machines (NVIDIA DGX Spark / ASUS Ascent GX10, GB10 GPU).
+# Install PyTorch FIRST from the cu130 index, then this file:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+#   pip install -r requirements-arm64.txt
+# Do NOT `pip install torch/torchaudio` from plain PyPI afterwards: on aarch64 that pulls a
+# CPU-only build and silently replaces the CUDA one.
+timm==0.4.5          # AST teacher code is pinned to this version (works with torch 2.x)
+numpy
+scipy
+scikit-learn
+soundfile            # wav decoding (torchaudio >= 2.9 no longer decodes audio itself)
+tqdm
+wget
+matplotlib
