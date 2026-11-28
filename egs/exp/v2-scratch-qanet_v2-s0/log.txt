@@ -1,0 +1,1439 @@
+I am process 3396787, running on miruware: starting (Sat Nov 28 09:59:08 2026)
+Using random seed 0
+balanced sampler is not used
+---------------the train dataloader---------------
+now using following mask: 24 freq, 24 time
+now using mix-up with rate 0.500000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+now use noise augmentation
+number of classes is 35
+---------------the evaluation dataloader---------------
+now using following mask: 0 freq, 0 time
+now using mix-up with rate 0.000000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+number of classes is 35
+now train QANet-Lite v2: qanet_v2
+Now starting training for 100 epochs
+>>> MODE: STANDARD TRAINING <<<
+running on cuda
+Total parameter number is : 0.131 million
+Total trainable parameter number is : 0.131 million
+now training with speechcommands, main metrics: acc, loss function: CrossEntropyLoss(), learning rate scheduler: <torch.optim.lr_scheduler.MultiStepLR object at 0x7fa9fcbd2d60>
+The learning rate scheduler starts at 10 epoch with decay rate of 0.500 every 5 epochs
+current #steps=0, #epochs=1
+start training...
+---------------
+2026-11-28 09:59:13.045811
+current #epochs=1, #steps=0
+start validation
+acc: 0.521892
+AUC: 0.956250
+Avg Precision: 0.101949
+Avg Recall: 0.965272
+d_prime: 2.416518
+train_loss: 3.114932
+valid_loss: 1.631449
+validation finished
+Epoch-1 lr: 0.001
+epoch 1 training time: 906.323
+---------------
+2026-11-28 10:14:19.368949
+current #epochs=2, #steps=663
+start validation
+acc: 0.769262
+AUC: 0.988396
+Avg Precision: 0.175330
+Avg Recall: 0.973791
+d_prime: 3.210252
+train_loss: 2.217548
+valid_loss: 0.891502
+validation finished
+Epoch-2 lr: 0.001
+epoch 2 training time: 3255.885
+---------------
+2026-11-28 11:08:35.255689
+current #epochs=3, #steps=1326
+start validation
+acc: 0.779281
+AUC: 0.988688
+Avg Precision: 0.139969
+Avg Recall: 0.982892
+d_prime: 3.224033
+train_loss: 1.892202
+valid_loss: 0.872566
+validation finished
+Epoch-3 lr: 0.001
+epoch 3 training time: 342.372
+---------------
+2026-11-28 11:14:17.628148
+current #epochs=4, #steps=1989
+start validation
+acc: 0.862739
+AUC: 0.995075
+Avg Precision: 0.268653
+Avg Recall: 0.967721
+d_prime: 3.650152
+train_loss: 1.702104
+valid_loss: 0.525307
+validation finished
+Epoch-4 lr: 0.001
+epoch 4 training time: 238.566
+---------------
+2026-11-28 11:18:16.193352
+current #epochs=5, #steps=2652
+start validation
+acc: 0.898407
+AUC: 0.996976
+Avg Precision: 0.396050
+Avg Recall: 0.881381
+d_prime: 3.882288
+train_loss: 1.594523
+valid_loss: 0.420125
+validation finished
+Epoch-5 lr: 0.001
+epoch 5 training time: 235.848
+---------------
+2026-11-28 11:22:12.041038
+current #epochs=6, #steps=3315
+start validation
+acc: 0.919948
+AUC: 0.997914
+Avg Precision: 0.444256
+Avg Recall: 0.860251
+d_prime: 4.051567
+train_loss: 1.510775
+valid_loss: 0.350835
+validation finished
+Epoch-6 lr: 0.001
+epoch 6 training time: 232.790
+---------------
+2026-11-28 11:26:04.830862
+current #epochs=7, #steps=3978
+start validation
+acc: 0.923254
+AUC: 0.998253
+Avg Precision: 0.498967
+Avg Recall: 0.900504
+d_prime: 4.130259
+train_loss: 1.446013
+valid_loss: 0.326881
+validation finished
+Epoch-7 lr: 0.001
+epoch 7 training time: 233.245
+---------------
+2026-11-28 11:29:58.076221
+current #epochs=8, #steps=4641
+start validation
+acc: 0.931069
+AUC: 0.998283
+Avg Precision: 0.397532
+Avg Recall: 0.951276
+d_prime: 4.137951
+train_loss: 1.402874
+valid_loss: 0.326832
+validation finished
+Epoch-8 lr: 0.001
+epoch 8 training time: 232.530
+---------------
+2026-11-28 11:33:50.605787
+current #epochs=9, #steps=5304
+start validation
+acc: 0.931971
+AUC: 0.998569
+Avg Precision: 0.449165
+Avg Recall: 0.910928
+d_prime: 4.217511
+train_loss: 1.360724
+valid_loss: 0.314702
+validation finished
+Epoch-9 lr: 0.001
+epoch 9 training time: 233.222
+---------------
+2026-11-28 11:37:43.827430
+current #epochs=10, #steps=5967
+start validation
+acc: 0.935578
+AUC: 0.998737
+Avg Precision: 0.553171
+Avg Recall: 0.886901
+d_prime: 4.271158
+train_loss: 1.321903
+valid_loss: 0.285330
+validation finished
+Epoch-10 lr: 0.0005
+epoch 10 training time: 231.975
+---------------
+2026-11-28 11:41:35.802133
+current #epochs=11, #steps=6630
+start validation
+acc: 0.947500
+AUC: 0.999000
+Avg Precision: 0.468169
+Avg Recall: 0.920054
+d_prime: 4.370388
+train_loss: 1.275808
+valid_loss: 0.234084
+validation finished
+Epoch-11 lr: 0.0005
+epoch 11 training time: 233.528
+---------------
+2026-11-28 11:45:29.330545
+current #epochs=12, #steps=7293
+start validation
+acc: 0.945697
+AUC: 0.998756
+Avg Precision: 0.490411
+Avg Recall: 0.955924
+d_prime: 4.277565
+train_loss: 1.264590
+valid_loss: 0.256415
+validation finished
+Epoch-12 lr: 0.0005
+epoch 12 training time: 232.480
+---------------
+2026-11-28 11:49:21.810216
+current #epochs=13, #steps=7956
+start validation
+acc: 0.946498
+AUC: 0.999008
+Avg Precision: 0.456907
+Avg Recall: 0.930861
+d_prime: 4.373474
+train_loss: 1.246142
+valid_loss: 0.226992
+validation finished
+Epoch-13 lr: 0.0005
+epoch 13 training time: 231.638
+---------------
+2026-11-28 11:53:13.448590
+current #epochs=14, #steps=8619
+start validation
+acc: 0.949805
+AUC: 0.998827
+Avg Precision: 0.417651
+Avg Recall: 0.967683
+d_prime: 4.302800
+train_loss: 1.236023
+valid_loss: 0.244751
+validation finished
+Epoch-14 lr: 0.0005
+epoch 14 training time: 234.051
+---------------
+2026-11-28 11:57:07.499579
+current #epochs=15, #steps=9282
+start validation
+acc: 0.952911
+AUC: 0.999208
+Avg Precision: 0.527935
+Avg Recall: 0.931457
+d_prime: 4.467130
+train_loss: 1.223332
+valid_loss: 0.201486
+validation finished
+Epoch-15 lr: 0.00025
+epoch 15 training time: 232.331
+---------------
+2026-11-28 12:00:59.830872
+current #epochs=16, #steps=9945
+start validation
+acc: 0.956818
+AUC: 0.999273
+Avg Precision: 0.615605
+Avg Recall: 0.827729
+d_prime: 4.502460
+train_loss: 1.195757
+valid_loss: 0.192401
+validation finished
+Epoch-16 lr: 0.00025
+epoch 16 training time: 233.332
+---------------
+2026-11-28 12:04:53.163205
+current #epochs=17, #steps=10608
+start validation
+acc: 0.953612
+AUC: 0.999183
+Avg Precision: 0.532177
+Avg Recall: 0.906957
+d_prime: 4.454249
+train_loss: 1.189865
+valid_loss: 0.212374
+validation finished
+Epoch-17 lr: 0.00025
+epoch 17 training time: 232.498
+---------------
+2026-11-28 12:08:45.662731
+current #epochs=18, #steps=11271
+start validation
+acc: 0.954714
+AUC: 0.999195
+Avg Precision: 0.602728
+Avg Recall: 0.865623
+d_prime: 4.460545
+train_loss: 1.187273
+valid_loss: 0.214032
+validation finished
+Epoch-18 lr: 0.00025
+epoch 18 training time: 233.760
+---------------
+2026-11-28 12:12:39.421357
+current #epochs=19, #steps=11934
+start validation
+acc: 0.954914
+AUC: 0.999293
+Avg Precision: 0.529442
+Avg Recall: 0.921538
+d_prime: 4.513676
+train_loss: 1.188627
+valid_loss: 0.199108
+validation finished
+Epoch-19 lr: 0.00025
+epoch 19 training time: 231.991
+---------------
+2026-11-28 12:16:31.412759
+current #epochs=20, #steps=12597
+start validation
+acc: 0.956517
+AUC: 0.999252
+Avg Precision: 0.520407
+Avg Recall: 0.940854
+d_prime: 4.490641
+train_loss: 1.174576
+valid_loss: 0.191978
+validation finished
+Epoch-20 lr: 0.000125
+epoch 20 training time: 232.436
+---------------
+2026-11-28 12:20:23.848479
+current #epochs=21, #steps=13260
+start validation
+acc: 0.957219
+AUC: 0.999292
+Avg Precision: 0.586093
+Avg Recall: 0.838241
+d_prime: 4.513321
+train_loss: 1.154738
+valid_loss: 0.193399
+validation finished
+Epoch-21 lr: 0.000125
+epoch 21 training time: 232.320
+---------------
+2026-11-28 12:24:16.168367
+current #epochs=22, #steps=13923
+start validation
+acc: 0.958421
+AUC: 0.999294
+Avg Precision: 0.526154
+Avg Recall: 0.926232
+d_prime: 4.514153
+train_loss: 1.158207
+valid_loss: 0.188056
+validation finished
+Epoch-22 lr: 0.000125
+epoch 22 training time: 233.622
+---------------
+2026-11-28 12:28:09.790745
+current #epochs=23, #steps=14586
+start validation
+acc: 0.956517
+AUC: 0.999256
+Avg Precision: 0.538215
+Avg Recall: 0.918064
+d_prime: 4.492926
+train_loss: 1.155109
+valid_loss: 0.195293
+validation finished
+Epoch-23 lr: 0.000125
+epoch 23 training time: 231.591
+---------------
+2026-11-28 12:32:01.382198
+current #epochs=24, #steps=15249
+start validation
+acc: 0.958722
+AUC: 0.999273
+Avg Precision: 0.553193
+Avg Recall: 0.899565
+d_prime: 4.502564
+train_loss: 1.155842
+valid_loss: 0.187868
+validation finished
+Epoch-24 lr: 0.000125
+epoch 24 training time: 232.760
+---------------
+2026-11-28 12:35:54.142100
+current #epochs=25, #steps=15912
+start validation
+acc: 0.957920
+AUC: 0.999225
+Avg Precision: 0.555674
+Avg Recall: 0.972324
+d_prime: 4.476277
+train_loss: 1.147779
+valid_loss: 0.186548
+validation finished
+Epoch-25 lr: 6.25e-05
+epoch 25 training time: 231.404
+---------------
+2026-11-28 12:39:45.546484
+current #epochs=26, #steps=16575
+start validation
+acc: 0.959122
+AUC: 0.999311
+Avg Precision: 0.599643
+Avg Recall: 0.927049
+d_prime: 4.524099
+train_loss: 1.139502
+valid_loss: 0.188214
+validation finished
+Epoch-26 lr: 6.25e-05
+epoch 26 training time: 232.767
+---------------
+2026-11-28 12:43:38.313327
+current #epochs=27, #steps=17238
+start validation
+acc: 0.958722
+AUC: 0.999322
+Avg Precision: 0.552757
+Avg Recall: 0.928553
+d_prime: 4.531087
+train_loss: 1.145030
+valid_loss: 0.181113
+validation finished
+Epoch-27 lr: 6.25e-05
+epoch 27 training time: 231.622
+---------------
+2026-11-28 12:47:29.935216
+current #epochs=28, #steps=17901
+start validation
+acc: 0.958421
+AUC: 0.999322
+Avg Precision: 0.570966
+Avg Recall: 0.931570
+d_prime: 4.530965
+train_loss: 1.143994
+valid_loss: 0.182327
+validation finished
+Epoch-28 lr: 6.25e-05
+epoch 28 training time: 231.794
+---------------
+2026-11-28 12:51:21.729390
+current #epochs=29, #steps=18564
+start validation
+acc: 0.959924
+AUC: 0.999310
+Avg Precision: 0.483621
+Avg Recall: 0.966554
+d_prime: 4.523985
+train_loss: 1.138586
+valid_loss: 0.185850
+validation finished
+Epoch-29 lr: 6.25e-05
+epoch 29 training time: 235.031
+---------------
+2026-11-28 12:55:16.761598
+current #epochs=30, #steps=19227
+start validation
+acc: 0.960625
+AUC: 0.999308
+Avg Precision: 0.523323
+Avg Recall: 0.957248
+d_prime: 4.522317
+train_loss: 1.132105
+valid_loss: 0.180081
+validation finished
+Epoch-30 lr: 3.125e-05
+epoch 30 training time: 239.463
+---------------
+2026-11-28 12:59:16.223386
+current #epochs=31, #steps=19890
+start validation
+acc: 0.961226
+AUC: 0.999315
+Avg Precision: 0.550212
+Avg Recall: 0.957604
+d_prime: 4.526847
+train_loss: 1.129317
+valid_loss: 0.178611
+validation finished
+Epoch-31 lr: 3.125e-05
+epoch 31 training time: 237.279
+---------------
+2026-11-28 13:03:13.502187
+current #epochs=32, #steps=20553
+start validation
+acc: 0.959723
+AUC: 0.999323
+Avg Precision: 0.531384
+Avg Recall: 0.937256
+d_prime: 4.531367
+train_loss: 1.131576
+valid_loss: 0.177943
+validation finished
+Epoch-32 lr: 3.125e-05
+epoch 32 training time: 237.841
+---------------
+2026-11-28 13:07:11.343102
+current #epochs=33, #steps=21216
+start validation
+acc: 0.960525
+AUC: 0.999331
+Avg Precision: 0.503866
+Avg Recall: 0.977856
+d_prime: 4.536617
+train_loss: 1.130388
+valid_loss: 0.180254
+validation finished
+Epoch-33 lr: 3.125e-05
+epoch 33 training time: 238.414
+---------------
+2026-11-28 13:11:09.756751
+current #epochs=34, #steps=21879
+start validation
+acc: 0.960224
+AUC: 0.999329
+Avg Precision: 0.540830
+Avg Recall: 0.969714
+d_prime: 4.534999
+train_loss: 1.135538
+valid_loss: 0.178284
+validation finished
+Epoch-34 lr: 3.125e-05
+epoch 34 training time: 238.098
+---------------
+2026-11-28 13:15:07.855124
+current #epochs=35, #steps=22542
+start validation
+acc: 0.960124
+AUC: 0.999314
+Avg Precision: 0.526234
+Avg Recall: 0.954414
+d_prime: 4.526343
+train_loss: 1.131413
+valid_loss: 0.179731
+validation finished
+Epoch-35 lr: 1.5625e-05
+epoch 35 training time: 237.693
+---------------
+2026-11-28 13:19:05.548491
+current #epochs=36, #steps=23205
+start validation
+acc: 0.959723
+AUC: 0.999357
+Avg Precision: 0.578320
+Avg Recall: 0.942493
+d_prime: 4.552331
+train_loss: 1.120555
+valid_loss: 0.175860
+validation finished
+Epoch-36 lr: 1.5625e-05
+epoch 36 training time: 238.358
+---------------
+2026-11-28 13:23:03.906142
+current #epochs=37, #steps=23868
+start validation
+acc: 0.959824
+AUC: 0.999334
+Avg Precision: 0.537642
+Avg Recall: 0.959650
+d_prime: 4.538377
+train_loss: 1.129381
+valid_loss: 0.182297
+validation finished
+Epoch-37 lr: 1.5625e-05
+epoch 37 training time: 237.462
+---------------
+2026-11-28 13:27:01.367879
+current #epochs=38, #steps=24531
+start validation
+acc: 0.959723
+AUC: 0.999339
+Avg Precision: 0.527364
+Avg Recall: 0.981068
+d_prime: 4.541259
+train_loss: 1.133848
+valid_loss: 0.181730
+validation finished
+Epoch-38 lr: 1.5625e-05
+epoch 38 training time: 234.996
+---------------
+2026-11-28 13:30:56.364143
+current #epochs=39, #steps=25194
+start validation
+acc: 0.960525
+AUC: 0.999333
+Avg Precision: 0.563418
+Avg Recall: 0.944516
+d_prime: 4.537729
+train_loss: 1.135694
+valid_loss: 0.179438
+validation finished
+Epoch-39 lr: 1.5625e-05
+epoch 39 training time: 231.899
+---------------
+2026-11-28 13:34:48.263571
+current #epochs=40, #steps=25857
+start validation
+acc: 0.960224
+AUC: 0.999324
+Avg Precision: 0.536370
+Avg Recall: 0.962493
+d_prime: 4.532081
+train_loss: 1.125052
+valid_loss: 0.177356
+validation finished
+Epoch-40 lr: 7.8125e-06
+epoch 40 training time: 232.846
+---------------
+2026-11-28 13:38:41.109774
+current #epochs=41, #steps=26520
+start validation
+acc: 0.960625
+AUC: 0.999338
+Avg Precision: 0.539312
+Avg Recall: 0.953899
+d_prime: 4.540589
+train_loss: 1.131728
+valid_loss: 0.177817
+validation finished
+Epoch-41 lr: 7.8125e-06
+epoch 41 training time: 231.259
+---------------
+2026-11-28 13:42:32.368829
+current #epochs=42, #steps=27183
+start validation
+acc: 0.960124
+AUC: 0.999333
+Avg Precision: 0.522425
+Avg Recall: 0.958897
+d_prime: 4.537396
+train_loss: 1.123930
+valid_loss: 0.179297
+validation finished
+Epoch-42 lr: 7.8125e-06
+epoch 42 training time: 231.468
+---------------
+2026-11-28 13:46:23.837273
+current #epochs=43, #steps=27846
+start validation
+acc: 0.959824
+AUC: 0.999327
+Avg Precision: 0.507623
+Avg Recall: 0.988850
+d_prime: 4.533738
+train_loss: 1.128712
+valid_loss: 0.179005
+validation finished
+Epoch-43 lr: 7.8125e-06
+epoch 43 training time: 231.303
+---------------
+2026-11-28 13:50:15.140447
+current #epochs=44, #steps=28509
+start validation
+acc: 0.959423
+AUC: 0.999348
+Avg Precision: 0.542738
+Avg Recall: 0.957597
+d_prime: 4.547055
+train_loss: 1.132166
+valid_loss: 0.177549
+validation finished
+Epoch-44 lr: 7.8125e-06
+epoch 44 training time: 232.969
+---------------
+2026-11-28 13:54:08.109344
+current #epochs=45, #steps=29172
+start validation
+acc: 0.959924
+AUC: 0.999341
+Avg Precision: 0.511310
+Avg Recall: 0.989327
+d_prime: 4.542515
+train_loss: 1.129682
+valid_loss: 0.177380
+validation finished
+Epoch-45 lr: 3.90625e-06
+epoch 45 training time: 231.247
+---------------
+2026-11-28 13:57:59.356626
+current #epochs=46, #steps=29835
+start validation
+acc: 0.959623
+AUC: 0.999343
+Avg Precision: 0.532617
+Avg Recall: 0.984045
+d_prime: 4.543609
+train_loss: 1.129992
+valid_loss: 0.179500
+validation finished
+Epoch-46 lr: 3.90625e-06
+epoch 46 training time: 231.089
+---------------
+2026-11-28 14:01:50.445380
+current #epochs=47, #steps=30498
+start validation
+acc: 0.960124
+AUC: 0.999349
+Avg Precision: 0.525813
+Avg Recall: 0.983875
+d_prime: 4.547306
+train_loss: 1.132091
+valid_loss: 0.177400
+validation finished
+Epoch-47 lr: 3.90625e-06
+epoch 47 training time: 231.109
+---------------
+2026-11-28 14:05:41.554175
+current #epochs=48, #steps=31161
+start validation
+acc: 0.959723
+AUC: 0.999338
+Avg Precision: 0.518560
+Avg Recall: 0.985498
+d_prime: 4.540951
+train_loss: 1.127584
+valid_loss: 0.176992
+validation finished
+Epoch-48 lr: 3.90625e-06
+epoch 48 training time: 231.438
+---------------
+2026-11-28 14:09:32.992472
+current #epochs=49, #steps=31824
+start validation
+acc: 0.960224
+AUC: 0.999334
+Avg Precision: 0.510720
+Avg Recall: 0.987084
+d_prime: 4.538155
+train_loss: 1.128506
+valid_loss: 0.176775
+validation finished
+Epoch-49 lr: 3.90625e-06
+epoch 49 training time: 231.818
+---------------
+2026-11-28 14:13:24.810098
+current #epochs=50, #steps=32487
+start validation
+acc: 0.960024
+AUC: 0.999324
+Avg Precision: 0.532089
+Avg Recall: 0.980898
+d_prime: 4.532320
+train_loss: 1.128500
+valid_loss: 0.177839
+validation finished
+Epoch-50 lr: 1.953125e-06
+epoch 50 training time: 231.073
+---------------
+2026-11-28 14:17:15.882669
+current #epochs=51, #steps=33150
+start validation
+acc: 0.959523
+AUC: 0.999327
+Avg Precision: 0.509158
+Avg Recall: 0.985371
+d_prime: 4.534042
+train_loss: 1.123280
+valid_loss: 0.178520
+validation finished
+Epoch-51 lr: 1.953125e-06
+epoch 51 training time: 230.989
+---------------
+2026-11-28 14:21:06.872158
+current #epochs=52, #steps=33813
+start validation
+acc: 0.959723
+AUC: 0.999324
+Avg Precision: 0.533750
+Avg Recall: 0.965054
+d_prime: 4.532064
+train_loss: 1.124544
+valid_loss: 0.178005
+validation finished
+Epoch-52 lr: 1.953125e-06
+epoch 52 training time: 232.936
+---------------
+2026-11-28 14:24:59.808057
+current #epochs=53, #steps=34476
+start validation
+acc: 0.959022
+AUC: 0.999330
+Avg Precision: 0.504484
+Avg Recall: 0.984325
+d_prime: 4.535835
+train_loss: 1.122065
+valid_loss: 0.179724
+validation finished
+Epoch-53 lr: 1.953125e-06
+epoch 53 training time: 231.116
+---------------
+2026-11-28 14:28:50.924113
+current #epochs=54, #steps=35139
+start validation
+acc: 0.960325
+AUC: 0.999335
+Avg Precision: 0.520529
+Avg Recall: 0.986399
+d_prime: 4.539013
+train_loss: 1.121972
+valid_loss: 0.179791
+validation finished
+Epoch-54 lr: 1.953125e-06
+epoch 54 training time: 231.468
+---------------
+2026-11-28 14:32:42.392068
+current #epochs=55, #steps=35802
+start validation
+acc: 0.960024
+AUC: 0.999324
+Avg Precision: 0.506487
+Avg Recall: 0.981480
+d_prime: 4.532438
+train_loss: 1.121265
+valid_loss: 0.179730
+validation finished
+Epoch-55 lr: 9.765625e-07
+epoch 55 training time: 230.677
+---------------
+2026-11-28 14:36:33.068653
+current #epochs=56, #steps=36465
+start validation
+acc: 0.960024
+AUC: 0.999334
+Avg Precision: 0.520948
+Avg Recall: 0.984931
+d_prime: 4.538429
+train_loss: 1.126882
+valid_loss: 0.176976
+validation finished
+Epoch-56 lr: 9.765625e-07
+epoch 56 training time: 233.064
+---------------
+2026-11-28 14:40:26.133344
+current #epochs=57, #steps=37128
+start validation
+acc: 0.959924
+AUC: 0.999333
+Avg Precision: 0.520096
+Avg Recall: 0.985622
+d_prime: 4.537849
+train_loss: 1.124684
+valid_loss: 0.180304
+validation finished
+Epoch-57 lr: 9.765625e-07
+epoch 57 training time: 233.024
+---------------
+2026-11-28 14:44:19.161180
+current #epochs=58, #steps=37791
+start validation
+acc: 0.960625
+AUC: 0.999337
+Avg Precision: 0.516064
+Avg Recall: 0.984124
+d_prime: 4.539839
+train_loss: 1.118509
+valid_loss: 0.175918
+validation finished
+Epoch-58 lr: 9.765625e-07
+epoch 58 training time: 230.031
+---------------
+2026-11-28 14:48:09.188774
+current #epochs=59, #steps=38454
+start validation
+acc: 0.959623
+AUC: 0.999335
+Avg Precision: 0.529015
+Avg Recall: 0.968390
+d_prime: 4.538530
+train_loss: 1.125253
+valid_loss: 0.177493
+validation finished
+Epoch-59 lr: 9.765625e-07
+epoch 59 training time: 231.117
+---------------
+2026-11-28 14:52:00.305626
+current #epochs=60, #steps=39117
+start validation
+acc: 0.960625
+AUC: 0.999342
+Avg Precision: 0.521357
+Avg Recall: 0.987816
+d_prime: 4.543065
+train_loss: 1.125566
+valid_loss: 0.176838
+validation finished
+Epoch-60 lr: 4.8828125e-07
+epoch 60 training time: 232.371
+---------------
+2026-11-28 14:55:52.677147
+current #epochs=61, #steps=39780
+start validation
+acc: 0.959924
+AUC: 0.999341
+Avg Precision: 0.534567
+Avg Recall: 0.970593
+d_prime: 4.542735
+train_loss: 1.125179
+valid_loss: 0.178146
+validation finished
+Epoch-61 lr: 4.8828125e-07
+epoch 61 training time: 231.383
+---------------
+2026-11-28 14:59:44.059866
+current #epochs=62, #steps=40443
+start validation
+acc: 0.960224
+AUC: 0.999349
+Avg Precision: 0.553534
+Avg Recall: 0.964921
+d_prime: 4.547374
+train_loss: 1.125359
+valid_loss: 0.177269
+validation finished
+Epoch-62 lr: 4.8828125e-07
+epoch 62 training time: 231.477
+---------------
+2026-11-28 15:03:35.536976
+current #epochs=63, #steps=41106
+start validation
+acc: 0.959824
+AUC: 0.999338
+Avg Precision: 0.531570
+Avg Recall: 0.960567
+d_prime: 4.540691
+train_loss: 1.128875
+valid_loss: 0.178258
+validation finished
+Epoch-63 lr: 4.8828125e-07
+epoch 63 training time: 231.821
+---------------
+2026-11-28 15:07:27.358218
+current #epochs=64, #steps=41769
+start validation
+acc: 0.959824
+AUC: 0.999328
+Avg Precision: 0.512168
+Avg Recall: 0.988596
+d_prime: 4.534490
+train_loss: 1.123691
+valid_loss: 0.178005
+validation finished
+Epoch-64 lr: 4.8828125e-07
+epoch 64 training time: 232.996
+---------------
+2026-11-28 15:11:20.354035
+current #epochs=65, #steps=42432
+start validation
+acc: 0.959824
+AUC: 0.999343
+Avg Precision: 0.558951
+Avg Recall: 0.935305
+d_prime: 4.543739
+train_loss: 1.121385
+valid_loss: 0.177627
+validation finished
+Epoch-65 lr: 2.44140625e-07
+epoch 65 training time: 232.276
+---------------
+2026-11-28 15:15:12.630329
+current #epochs=66, #steps=43095
+start validation
+acc: 0.960325
+AUC: 0.999341
+Avg Precision: 0.531865
+Avg Recall: 0.982267
+d_prime: 4.542688
+train_loss: 1.123432
+valid_loss: 0.178558
+validation finished
+Epoch-66 lr: 2.44140625e-07
+epoch 66 training time: 235.291
+---------------
+2026-11-28 15:19:07.920797
+current #epochs=67, #steps=43758
+start validation
+acc: 0.960625
+AUC: 0.999333
+Avg Precision: 0.536470
+Avg Recall: 0.958554
+d_prime: 4.537547
+train_loss: 1.123414
+valid_loss: 0.176485
+validation finished
+Epoch-67 lr: 2.44140625e-07
+epoch 67 training time: 237.656
+---------------
+2026-11-28 15:23:05.576798
+current #epochs=68, #steps=44421
+start validation
+acc: 0.959924
+AUC: 0.999341
+Avg Precision: 0.520127
+Avg Recall: 0.980339
+d_prime: 4.542468
+train_loss: 1.128646
+valid_loss: 0.180654
+validation finished
+Epoch-68 lr: 2.44140625e-07
+epoch 68 training time: 236.962
+---------------
+2026-11-28 15:27:02.538979
+current #epochs=69, #steps=45084
+start validation
+acc: 0.960024
+AUC: 0.999350
+Avg Precision: 0.552005
+Avg Recall: 0.960870
+d_prime: 4.547972
+train_loss: 1.134668
+valid_loss: 0.176895
+validation finished
+Epoch-69 lr: 2.44140625e-07
+epoch 69 training time: 235.939
+---------------
+2026-11-28 15:30:58.478309
+current #epochs=70, #steps=45747
+start validation
+acc: 0.960325
+AUC: 0.999334
+Avg Precision: 0.514217
+Avg Recall: 0.988848
+d_prime: 4.538351
+train_loss: 1.127265
+valid_loss: 0.179257
+validation finished
+Epoch-70 lr: 1.220703125e-07
+epoch 70 training time: 237.044
+---------------
+2026-11-28 15:34:55.521785
+current #epochs=71, #steps=46410
+start validation
+acc: 0.960224
+AUC: 0.999334
+Avg Precision: 0.531684
+Avg Recall: 0.961030
+d_prime: 4.538316
+train_loss: 1.131165
+valid_loss: 0.176470
+validation finished
+Epoch-71 lr: 1.220703125e-07
+epoch 71 training time: 238.330
+---------------
+2026-11-28 15:38:53.852367
+current #epochs=72, #steps=47073
+start validation
+acc: 0.960224
+AUC: 0.999343
+Avg Precision: 0.516764
+Avg Recall: 0.987815
+d_prime: 4.543648
+train_loss: 1.127054
+valid_loss: 0.178240
+validation finished
+Epoch-72 lr: 1.220703125e-07
+epoch 72 training time: 237.752
+---------------
+2026-11-28 15:42:51.604876
+current #epochs=73, #steps=47736
+start validation
+acc: 0.959423
+AUC: 0.999333
+Avg Precision: 0.532444
+Avg Recall: 0.958944
+d_prime: 4.537388
+train_loss: 1.122151
+valid_loss: 0.176658
+validation finished
+Epoch-73 lr: 1.220703125e-07
+epoch 73 training time: 238.028
+---------------
+2026-11-28 15:46:49.633153
+current #epochs=74, #steps=48399
+start validation
+acc: 0.959723
+AUC: 0.999338
+Avg Precision: 0.524477
+Avg Recall: 0.983987
+d_prime: 4.540648
+train_loss: 1.121438
+valid_loss: 0.178852
+validation finished
+Epoch-74 lr: 1.220703125e-07
+epoch 74 training time: 236.724
+---------------
+2026-11-28 15:50:46.357033
+current #epochs=75, #steps=49062
+start validation
+acc: 0.960625
+AUC: 0.999348
+Avg Precision: 0.523310
+Avg Recall: 0.978930
+d_prime: 4.546562
+train_loss: 1.126833
+valid_loss: 0.176300
+validation finished
+Epoch-75 lr: 6.103515625e-08
+epoch 75 training time: 232.966
+---------------
+2026-11-28 15:54:39.323395
+current #epochs=76, #steps=49725
+start validation
+acc: 0.959723
+AUC: 0.999349
+Avg Precision: 0.541727
+Avg Recall: 0.964072
+d_prime: 4.547433
+train_loss: 1.127601
+valid_loss: 0.176698
+validation finished
+Epoch-76 lr: 6.103515625e-08
+epoch 76 training time: 230.431
+---------------
+2026-11-28 15:58:29.754702
+current #epochs=77, #steps=50388
+start validation
+acc: 0.959723
+AUC: 0.999343
+Avg Precision: 0.540538
+Avg Recall: 0.960059
+d_prime: 4.543655
+train_loss: 1.121461
+valid_loss: 0.178283
+validation finished
+Epoch-77 lr: 6.103515625e-08
+epoch 77 training time: 232.699
+---------------
+2026-11-28 16:02:22.453739
+current #epochs=78, #steps=51051
+start validation
+acc: 0.960124
+AUC: 0.999340
+Avg Precision: 0.554207
+Avg Recall: 0.930453
+d_prime: 4.542005
+train_loss: 1.121526
+valid_loss: 0.175479
+validation finished
+Epoch-78 lr: 6.103515625e-08
+epoch 78 training time: 230.383
+---------------
+2026-11-28 16:06:12.837045
+current #epochs=79, #steps=51714
+start validation
+acc: 0.960224
+AUC: 0.999345
+Avg Precision: 0.516845
+Avg Recall: 0.990013
+d_prime: 4.544796
+train_loss: 1.123048
+valid_loss: 0.179296
+validation finished
+Epoch-79 lr: 6.103515625e-08
+epoch 79 training time: 230.281
+---------------
+2026-11-28 16:10:03.118270
+current #epochs=80, #steps=52377
+start validation
+acc: 0.960024
+AUC: 0.999333
+Avg Precision: 0.534755
+Avg Recall: 0.957003
+d_prime: 4.537541
+train_loss: 1.125356
+valid_loss: 0.178195
+validation finished
+Epoch-80 lr: 3.0517578125e-08
+epoch 80 training time: 229.847
+---------------
+2026-11-28 16:13:52.965661
+current #epochs=81, #steps=53040
+start validation
+acc: 0.960024
+AUC: 0.999348
+Avg Precision: 0.545867
+Avg Recall: 0.959303
+d_prime: 4.546626
+train_loss: 1.123287
+valid_loss: 0.178035
+validation finished
+Epoch-81 lr: 3.0517578125e-08
+epoch 81 training time: 230.879
+---------------
+2026-11-28 16:17:43.844866
+current #epochs=82, #steps=53703
+start validation
+acc: 0.959924
+AUC: 0.999338
+Avg Precision: 0.535102
+Avg Recall: 0.959482
+d_prime: 4.540516
+train_loss: 1.122799
+valid_loss: 0.176736
+validation finished
+Epoch-82 lr: 3.0517578125e-08
+epoch 82 training time: 230.372
+---------------
+2026-11-28 16:21:34.216893
+current #epochs=83, #steps=54366
+start validation
+acc: 0.960325
+AUC: 0.999330
+Avg Precision: 0.508143
+Avg Recall: 0.985764
+d_prime: 4.535957
+train_loss: 1.121950
+valid_loss: 0.177735
+validation finished
+Epoch-83 lr: 3.0517578125e-08
+epoch 83 training time: 230.973
+---------------
+2026-11-28 16:25:25.189774
+current #epochs=84, #steps=55029
+start validation
+acc: 0.959924
+AUC: 0.999338
+Avg Precision: 0.521119
+Avg Recall: 0.987835
+d_prime: 4.540455
+train_loss: 1.126370
+valid_loss: 0.177154
+validation finished
+Epoch-84 lr: 3.0517578125e-08
+epoch 84 training time: 229.788
+---------------
+2026-11-28 16:29:14.977294
+current #epochs=85, #steps=55692
+start validation
+acc: 0.960325
+AUC: 0.999347
+Avg Precision: 0.559807
+Avg Recall: 0.934007
+d_prime: 4.546374
+train_loss: 1.125295
+valid_loss: 0.174720
+validation finished
+Epoch-85 lr: 1.52587890625e-08
+epoch 85 training time: 229.562
+---------------
+2026-11-28 16:33:04.539805
+current #epochs=86, #steps=56355
+start validation
+acc: 0.959824
+AUC: 0.999337
+Avg Precision: 0.510799
+Avg Recall: 0.988648
+d_prime: 4.539773
+train_loss: 1.127694
+valid_loss: 0.177681
+validation finished
+Epoch-86 lr: 1.52587890625e-08
+epoch 86 training time: 230.848
+---------------
+2026-11-28 16:36:55.386532
+current #epochs=87, #steps=57018
+start validation
+acc: 0.960625
+AUC: 0.999340
+Avg Precision: 0.539566
+Avg Recall: 0.956711
+d_prime: 4.541719
+train_loss: 1.133071
+valid_loss: 0.173879
+validation finished
+Epoch-87 lr: 1.52587890625e-08
+epoch 87 training time: 229.709
+---------------
+2026-11-28 16:40:45.095327
+current #epochs=88, #steps=57681
+start validation
+acc: 0.960024
+AUC: 0.999340
+Avg Precision: 0.518842
+Avg Recall: 0.976885
+d_prime: 4.541611
+train_loss: 1.124076
+valid_loss: 0.175132
+validation finished
+Epoch-88 lr: 1.52587890625e-08
+epoch 88 training time: 229.297
+---------------
+2026-11-28 16:44:34.391873
+current #epochs=89, #steps=58344
+start validation
+acc: 0.960625
+AUC: 0.999344
+Avg Precision: 0.535508
+Avg Recall: 0.955530
+d_prime: 4.544450
+train_loss: 1.127056
+valid_loss: 0.177399
+validation finished
+Epoch-89 lr: 1.52587890625e-08
+epoch 89 training time: 228.727
+---------------
+2026-11-28 16:48:23.118468
+current #epochs=90, #steps=59007
+start validation
+acc: 0.961026
+AUC: 0.999341
+Avg Precision: 0.526544
+Avg Recall: 0.988947
+d_prime: 4.542451
+train_loss: 1.121185
+valid_loss: 0.179599
+validation finished
+Epoch-90 lr: 7.62939453125e-09
+epoch 90 training time: 229.276
+---------------
+2026-11-28 16:52:12.394479
+current #epochs=91, #steps=59670
+start validation
+acc: 0.959623
+AUC: 0.999325
+Avg Precision: 0.523862
+Avg Recall: 0.958659
+d_prime: 4.532732
+train_loss: 1.126381
+valid_loss: 0.178657
+validation finished
+Epoch-91 lr: 7.62939453125e-09
+epoch 91 training time: 231.554
+---------------
+2026-11-28 16:56:03.948071
+current #epochs=92, #steps=60333
+start validation
+acc: 0.960224
+AUC: 0.999345
+Avg Precision: 0.534899
+Avg Recall: 0.964762
+d_prime: 4.544806
+train_loss: 1.121548
+valid_loss: 0.175591
+validation finished
+Epoch-92 lr: 7.62939453125e-09
+epoch 92 training time: 230.062
+---------------
+2026-11-28 16:59:54.009890
+current #epochs=93, #steps=60996
+start validation
+acc: 0.959824
+AUC: 0.999339
+Avg Precision: 0.535246
+Avg Recall: 0.963263
+d_prime: 4.541330
+train_loss: 1.125450
+valid_loss: 0.176243
+validation finished
+Epoch-93 lr: 7.62939453125e-09
+epoch 93 training time: 229.533
+---------------
+2026-11-28 17:03:43.542958
+current #epochs=94, #steps=61659
+start validation
+acc: 0.961126
+AUC: 0.999335
+Avg Precision: 0.530762
+Avg Recall: 0.965047
+d_prime: 4.539060
+train_loss: 1.127465
+valid_loss: 0.177723
+validation finished
+Epoch-94 lr: 7.62939453125e-09
+epoch 94 training time: 229.444
+---------------
+2026-11-28 17:07:32.987405
+current #epochs=95, #steps=62322
+start validation
+acc: 0.960725
+AUC: 0.999335
+Avg Precision: 0.516010
+Avg Recall: 0.986061
+d_prime: 4.538951
+train_loss: 1.129297
+valid_loss: 0.177500
+validation finished
+Epoch-95 lr: 3.814697265625e-09
+epoch 95 training time: 230.069
+---------------
+2026-11-28 17:11:23.056836
+current #epochs=96, #steps=62985
+start validation
+acc: 0.960525
+AUC: 0.999341
+Avg Precision: 0.536994
+Avg Recall: 0.960496
+d_prime: 4.542269
+train_loss: 1.125698
+valid_loss: 0.175612
+validation finished
+Epoch-96 lr: 3.814697265625e-09
+epoch 96 training time: 229.795
+---------------
+2026-11-28 17:15:12.851605
+current #epochs=97, #steps=63648
+start validation
+acc: 0.960024
+AUC: 0.999321
+Avg Precision: 0.500405
+Avg Recall: 0.988159
+d_prime: 4.530140
+train_loss: 1.123555
+valid_loss: 0.180609
+validation finished
+Epoch-97 lr: 3.814697265625e-09
+epoch 97 training time: 231.797
+---------------
+2026-11-28 17:19:04.648570
+current #epochs=98, #steps=64311
+start validation
+acc: 0.959723
+AUC: 0.999340
+Avg Precision: 0.520906
+Avg Recall: 0.981935
+d_prime: 4.542170
+train_loss: 1.121494
+valid_loss: 0.177252
+validation finished
+Epoch-98 lr: 3.814697265625e-09
+epoch 98 training time: 229.281
+---------------
+2026-11-28 17:22:53.929647
+current #epochs=99, #steps=64974
+start validation
+acc: 0.960224
+AUC: 0.999329
+Avg Precision: 0.541535
+Avg Recall: 0.951795
+d_prime: 4.535054
+train_loss: 1.129120
+valid_loss: 0.178365
+validation finished
+Epoch-99 lr: 3.814697265625e-09
+epoch 99 training time: 229.568
+---------------
+2026-11-28 17:26:43.497125
+current #epochs=100, #steps=65637
+start validation
+acc: 0.960325
+AUC: 0.999332
+Avg Precision: 0.521339
+Avg Recall: 0.987792
+d_prime: 4.537229
+train_loss: 1.122448
+valid_loss: 0.177879
+validation finished
+Epoch-100 lr: 1.9073486328125e-09
+epoch 100 training time: 229.448
+Loading best model for eval: ./exp/v2-scratch-qanet_v2-s0/models/best_audio_model.pth
+---------------evaluate on the validation set---------------
+Accuracy: 0.961226
+AUC: 0.999315
+---------------the evaluation dataloader---------------
+now using following mask: 0 freq, 0 time
+now using mix-up with rate 0.000000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+number of classes is 35
+---------------evaluate on the test set---------------
+Accuracy: 0.959291
+AUC: 0.999312

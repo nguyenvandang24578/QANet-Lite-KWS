@@ -8,6 +8,7 @@ import datetime
 sys.path.append(os.path.dirname(os.path.dirname(sys.path[0])))
 from utilities import *
 from utilities.losses import cross_entropy_with_targets
+from utilities.schedulers import build_lr_scheduler
 import time
 import torch
 from torch import nn
@@ -43,13 +44,13 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
     
     # Retain the original Optimizer configuration for consistency
     optimizer = torch.optim.Adam(trainables, args.lr, weight_decay=5e-7, betas=(0.95, 0.999))
-    scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, list(range(args.lrscheduler_start, 1000, args.lrscheduler_step)), gamma=args.lrscheduler_decay)
+    scheduler = build_lr_scheduler(optimizer, args)
     
     # --- 3. LOSS FUNCTION SETUP ---
     # Alpha: Balancing weight. 0.5 denotes 50% reliance on the Teacher and 50% on True Labels
     # Temperature (Temp): Softens the probability distribution. Higher temp = smoother distribution (reveals 'dark knowledge')
-    alpha = 0.5 
-    temp = 3.0  
+    alpha = getattr(args, 'kd_alpha', 0.5)   # weight of the distillation term
+    temp = getattr(args, 'kd_temp', 3.0)     # softmax temperature
     
     print(f'KD Configuration: Alpha={alpha}, Temperature={temp}')
     

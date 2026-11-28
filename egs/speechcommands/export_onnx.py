@@ -91,10 +91,10 @@ if __name__ == '__main__':
     models_to_convert = [
         # QANet-Lite v2 (KD and scratch, seed 0)
         (QANetLiteV2(label_dim=35),
-         './exp/v2b-kd-qanet_v2-s0/models/best_audio_model.pth',
+         './exp/v2-kd-qanet_v2-s0/models/best_audio_model.pth',
          'models_onnx/qanet_v2_kd.onnx'),
         (QANetLiteV2(label_dim=35),
-         './exp/v2b-scratch-qanet_v2-s0/models/best_audio_model.pth',
+         './exp/v2-scratch-qanet_v2-s0/models/best_audio_model.pth',
          'models_onnx/qanet_v2_scratch.onnx'),
 
         # Custom CNN V1 (Knowledge Distillation)

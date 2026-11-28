@@ -1,0 +1,1061 @@
+I am process 18682, running on AIL: starting (Fri Nov 27 23:48:17 2026)
+Using random seed 0
+balanced sampler is not used
+---------------the train dataloader---------------
+now using following mask: 24 freq, 24 time
+now using mix-up with rate 0.500000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+now use noise augmentation
+number of classes is 35
+---------------the evaluation dataloader---------------
+now using following mask: 0 freq, 0 time
+now using mix-up with rate 0.000000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+number of classes is 35
+now train QANet-Lite v2: qanet_v2
+Now starting training for 100 epochs
+>>> MODE: KNOWLEDGE DISTILLATION <<<
+Loading Teacher from ./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
+---------------AST Model Summary---------------
+ImageNet pretraining: False, AudioSet pretraining: False
+frequncey stride=10, time stride=10
+number of patches=144
+Running Knowledge Distillation on cuda
+Total parameter number is : 0.131 million
+KD Configuration: Alpha=0.5, Temperature=3.0
+---------------
+2026-11-27 23:48:57.179077
+current #epochs=1, #steps=0
+
+start validation
+acc: 0.657449
+train_loss: 6.741512
+valid_loss: 1.172646
+Found new best model: 0.6574 at epoch 1
+Epoch-1 lr: 0.001
+epoch 1 training time: 712.721
+---------------
+2026-11-28 00:00:49.900682
+current #epochs=2, #steps=1326
+
+start validation
+acc: 0.829977
+train_loss: 4.471181
+valid_loss: 0.599496
+Found new best model: 0.8300 at epoch 2
+Epoch-2 lr: 0.001
+epoch 2 training time: 391.328
+---------------
+2026-11-28 00:07:21.229065
+current #epochs=3, #steps=2652
+
+start validation
+acc: 0.877868
+train_loss: 3.599349
+valid_loss: 0.425062
+Found new best model: 0.8779 at epoch 3
+Epoch-3 lr: 0.001
+epoch 3 training time: 385.604
+---------------
+2026-11-28 00:13:46.833661
+current #epochs=4, #steps=3978
+
+start validation
+acc: 0.907124
+train_loss: 3.135250
+valid_loss: 0.327345
+Found new best model: 0.9071 at epoch 4
+Epoch-4 lr: 0.001
+epoch 4 training time: 386.446
+---------------
+2026-11-28 00:20:13.279750
+current #epochs=5, #steps=5304
+
+start validation
+acc: 0.920549
+train_loss: 2.860732
+valid_loss: 0.293754
+Found new best model: 0.9205 at epoch 5
+Epoch-5 lr: 0.001
+epoch 5 training time: 386.324
+---------------
+2026-11-28 00:26:39.604333
+current #epochs=6, #steps=6630
+
+start validation
+acc: 0.930268
+train_loss: 2.630930
+valid_loss: 0.247311
+Found new best model: 0.9303 at epoch 6
+Epoch-6 lr: 0.001
+epoch 6 training time: 384.321
+---------------
+2026-11-28 00:33:03.925535
+current #epochs=7, #steps=7956
+
+start validation
+acc: 0.938183
+train_loss: 2.474144
+valid_loss: 0.222858
+Found new best model: 0.9382 at epoch 7
+Epoch-7 lr: 0.001
+epoch 7 training time: 383.975
+---------------
+2026-11-28 00:39:27.900993
+current #epochs=8, #steps=9282
+
+start validation
+acc: 0.945597
+train_loss: 2.355287
+valid_loss: 0.196078
+Found new best model: 0.9456 at epoch 8
+Epoch-8 lr: 0.001
+epoch 8 training time: 384.885
+---------------
+2026-11-28 00:45:52.786754
+current #epochs=9, #steps=10608
+
+start validation
+acc: 0.949003
+train_loss: 2.244682
+valid_loss: 0.184419
+Found new best model: 0.9490 at epoch 9
+Epoch-9 lr: 0.001
+epoch 9 training time: 388.722
+---------------
+2026-11-28 00:52:21.509178
+current #epochs=10, #steps=11934
+
+start validation
+acc: 0.950105
+train_loss: 2.153181
+valid_loss: 0.176357
+Found new best model: 0.9501 at epoch 10
+Epoch-10 lr: 0.0005
+epoch 10 training time: 383.985
+---------------
+2026-11-28 00:58:45.494667
+current #epochs=11, #steps=13260
+
+start validation
+acc: 0.954714
+train_loss: 2.017045
+valid_loss: 0.159094
+Found new best model: 0.9547 at epoch 11
+Epoch-11 lr: 0.0005
+epoch 11 training time: 384.863
+---------------
+2026-11-28 01:05:10.357948
+current #epochs=12, #steps=14586
+
+start validation
+acc: 0.959223
+train_loss: 1.967620
+valid_loss: 0.153665
+Found new best model: 0.9592 at epoch 12
+Epoch-12 lr: 0.0005
+epoch 12 training time: 384.719
+---------------
+2026-11-28 01:11:35.077583
+current #epochs=13, #steps=15912
+
+start validation
+acc: 0.957619
+train_loss: 1.937405
+valid_loss: 0.159942
+Epoch-13 lr: 0.0005
+epoch 13 training time: 384.246
+---------------
+2026-11-28 01:17:59.323550
+current #epochs=14, #steps=17238
+
+start validation
+acc: 0.953612
+train_loss: 1.900307
+valid_loss: 0.163509
+Epoch-14 lr: 0.0005
+epoch 14 training time: 384.185
+---------------
+2026-11-28 01:24:23.508726
+current #epochs=15, #steps=18564
+
+start validation
+acc: 0.956317
+train_loss: 1.870561
+valid_loss: 0.164688
+Epoch-15 lr: 0.00025
+epoch 15 training time: 381.532
+---------------
+2026-11-28 01:30:45.040713
+current #epochs=16, #steps=19890
+
+start validation
+acc: 0.957720
+train_loss: 1.808382
+valid_loss: 0.151521
+Epoch-16 lr: 0.00025
+epoch 16 training time: 381.455
+---------------
+2026-11-28 01:37:06.496496
+current #epochs=17, #steps=21216
+
+start validation
+acc: 0.959323
+train_loss: 1.789000
+valid_loss: 0.148966
+Found new best model: 0.9593 at epoch 17
+Epoch-17 lr: 0.00025
+epoch 17 training time: 382.024
+---------------
+2026-11-28 01:43:28.520830
+current #epochs=18, #steps=22542
+
+start validation
+acc: 0.958822
+train_loss: 1.772823
+valid_loss: 0.151661
+Epoch-18 lr: 0.00025
+epoch 18 training time: 379.726
+---------------
+2026-11-28 01:49:48.247010
+current #epochs=19, #steps=23868
+
+start validation
+acc: 0.959523
+train_loss: 1.762989
+valid_loss: 0.148718
+Found new best model: 0.9595 at epoch 19
+Epoch-19 lr: 0.00025
+epoch 19 training time: 383.639
+---------------
+2026-11-28 01:56:11.886845
+current #epochs=20, #steps=25194
+
+start validation
+acc: 0.960325
+train_loss: 1.750737
+valid_loss: 0.144263
+Found new best model: 0.9603 at epoch 20
+Epoch-20 lr: 0.000125
+epoch 20 training time: 383.755
+---------------
+2026-11-28 02:02:35.642300
+current #epochs=21, #steps=26520
+
+start validation
+acc: 0.960725
+train_loss: 1.712558
+valid_loss: 0.144612
+Found new best model: 0.9607 at epoch 21
+Epoch-21 lr: 0.000125
+epoch 21 training time: 380.344
+---------------
+2026-11-28 02:08:55.986901
+current #epochs=22, #steps=27846
+
+start validation
+acc: 0.960926
+train_loss: 1.709868
+valid_loss: 0.142204
+Found new best model: 0.9609 at epoch 22
+Epoch-22 lr: 0.000125
+epoch 22 training time: 380.704
+---------------
+2026-11-28 02:15:16.691703
+current #epochs=23, #steps=29172
+
+start validation
+acc: 0.962228
+train_loss: 1.707570
+valid_loss: 0.142486
+Found new best model: 0.9622 at epoch 23
+Epoch-23 lr: 0.000125
+epoch 23 training time: 380.155
+---------------
+2026-11-28 02:21:36.847117
+current #epochs=24, #steps=30498
+
+start validation
+acc: 0.962028
+train_loss: 1.693429
+valid_loss: 0.141228
+Epoch-24 lr: 0.000125
+epoch 24 training time: 380.393
+---------------
+2026-11-28 02:27:57.240874
+current #epochs=25, #steps=31824
+
+start validation
+acc: 0.962228
+train_loss: 1.689845
+valid_loss: 0.144277
+Epoch-25 lr: 6.25e-05
+epoch 25 training time: 380.733
+---------------
+2026-11-28 02:34:17.974068
+current #epochs=26, #steps=33150
+
+start validation
+acc: 0.961026
+train_loss: 1.672823
+valid_loss: 0.143933
+Epoch-26 lr: 6.25e-05
+epoch 26 training time: 380.727
+---------------
+2026-11-28 02:40:38.701945
+current #epochs=27, #steps=34476
+
+start validation
+acc: 0.962328
+train_loss: 1.669293
+valid_loss: 0.140244
+Found new best model: 0.9623 at epoch 27
+Epoch-27 lr: 6.25e-05
+epoch 27 training time: 386.071
+---------------
+2026-11-28 02:47:04.773753
+current #epochs=28, #steps=35802
+
+start validation
+acc: 0.962930
+train_loss: 1.668846
+valid_loss: 0.140400
+Found new best model: 0.9629 at epoch 28
+Epoch-28 lr: 6.25e-05
+epoch 28 training time: 389.007
+---------------
+2026-11-28 02:53:33.781121
+current #epochs=29, #steps=37128
+
+start validation
+acc: 0.961527
+train_loss: 1.666449
+valid_loss: 0.140456
+Epoch-29 lr: 6.25e-05
+epoch 29 training time: 388.455
+---------------
+2026-11-28 03:00:02.236324
+current #epochs=30, #steps=38454
+
+start validation
+acc: 0.962429
+train_loss: 1.662284
+valid_loss: 0.140274
+Epoch-30 lr: 3.125e-05
+epoch 30 training time: 388.883
+---------------
+2026-11-28 03:06:31.119382
+current #epochs=31, #steps=39780
+
+start validation
+acc: 0.963831
+train_loss: 1.651034
+valid_loss: 0.137925
+Found new best model: 0.9638 at epoch 31
+Epoch-31 lr: 3.125e-05
+epoch 31 training time: 388.857
+---------------
+2026-11-28 03:12:59.976926
+current #epochs=32, #steps=41106
+
+start validation
+acc: 0.962529
+train_loss: 1.656216
+valid_loss: 0.138454
+Epoch-32 lr: 3.125e-05
+epoch 32 training time: 388.557
+---------------
+2026-11-28 03:19:28.534226
+current #epochs=33, #steps=42432
+
+start validation
+acc: 0.962930
+train_loss: 1.656892
+valid_loss: 0.138569
+Epoch-33 lr: 3.125e-05
+epoch 33 training time: 388.766
+---------------
+2026-11-28 03:25:57.300163
+current #epochs=34, #steps=43758
+
+start validation
+acc: 0.962729
+train_loss: 1.647235
+valid_loss: 0.138692
+Epoch-34 lr: 3.125e-05
+epoch 34 training time: 388.212
+---------------
+2026-11-28 03:32:25.512633
+current #epochs=35, #steps=45084
+
+start validation
+acc: 0.962829
+train_loss: 1.645016
+valid_loss: 0.141717
+Epoch-35 lr: 1.5625e-05
+epoch 35 training time: 387.998
+---------------
+2026-11-28 03:38:53.511023
+current #epochs=36, #steps=46410
+
+start validation
+acc: 0.962529
+train_loss: 1.643110
+valid_loss: 0.138853
+Epoch-36 lr: 1.5625e-05
+epoch 36 training time: 388.833
+---------------
+2026-11-28 03:45:22.344483
+current #epochs=37, #steps=47736
+
+start validation
+acc: 0.962529
+train_loss: 1.643157
+valid_loss: 0.138692
+Epoch-37 lr: 1.5625e-05
+epoch 37 training time: 388.758
+---------------
+2026-11-28 03:51:51.102363
+current #epochs=38, #steps=49062
+
+start validation
+acc: 0.962930
+train_loss: 1.639660
+valid_loss: 0.139391
+Epoch-38 lr: 1.5625e-05
+epoch 38 training time: 388.639
+---------------
+2026-11-28 03:58:19.741816
+current #epochs=39, #steps=50388
+
+start validation
+acc: 0.962028
+train_loss: 1.642179
+valid_loss: 0.139848
+Epoch-39 lr: 1.5625e-05
+epoch 39 training time: 388.348
+---------------
+2026-11-28 04:04:48.090557
+current #epochs=40, #steps=51714
+
+start validation
+acc: 0.963431
+train_loss: 1.642076
+valid_loss: 0.139959
+Epoch-40 lr: 7.8125e-06
+epoch 40 training time: 388.454
+---------------
+2026-11-28 04:11:16.545231
+current #epochs=41, #steps=53040
+
+start validation
+acc: 0.962729
+train_loss: 1.634462
+valid_loss: 0.138147
+Epoch-41 lr: 7.8125e-06
+epoch 41 training time: 388.861
+---------------
+2026-11-28 04:17:45.406854
+current #epochs=42, #steps=54366
+
+start validation
+acc: 0.962429
+train_loss: 1.633841
+valid_loss: 0.138310
+Epoch-42 lr: 7.8125e-06
+epoch 42 training time: 388.424
+---------------
+2026-11-28 04:24:13.830769
+current #epochs=43, #steps=55692
+
+start validation
+acc: 0.962829
+train_loss: 1.637632
+valid_loss: 0.138748
+Epoch-43 lr: 7.8125e-06
+epoch 43 training time: 388.228
+---------------
+2026-11-28 04:30:42.059165
+current #epochs=44, #steps=57018
+
+start validation
+acc: 0.962429
+train_loss: 1.627793
+valid_loss: 0.137852
+Epoch-44 lr: 7.8125e-06
+epoch 44 training time: 388.580
+---------------
+2026-11-28 04:37:10.639091
+current #epochs=45, #steps=58344
+
+start validation
+acc: 0.962529
+train_loss: 1.631318
+valid_loss: 0.137844
+Epoch-45 lr: 3.90625e-06
+epoch 45 training time: 389.137
+---------------
+2026-11-28 04:43:39.776730
+current #epochs=46, #steps=59670
+
+start validation
+acc: 0.962729
+train_loss: 1.638568
+valid_loss: 0.138476
+Epoch-46 lr: 3.90625e-06
+epoch 46 training time: 388.529
+---------------
+2026-11-28 04:50:08.305833
+current #epochs=47, #steps=60996
+
+start validation
+acc: 0.962930
+train_loss: 1.635184
+valid_loss: 0.139063
+Epoch-47 lr: 3.90625e-06
+epoch 47 training time: 388.914
+---------------
+2026-11-28 04:56:37.219761
+current #epochs=48, #steps=62322
+
+start validation
+acc: 0.963130
+train_loss: 1.633821
+valid_loss: 0.138157
+Epoch-48 lr: 3.90625e-06
+epoch 48 training time: 388.633
+---------------
+2026-11-28 05:03:05.852809
+current #epochs=49, #steps=63648
+
+start validation
+acc: 0.962829
+train_loss: 1.631678
+valid_loss: 0.138849
+Epoch-49 lr: 3.90625e-06
+epoch 49 training time: 388.797
+---------------
+2026-11-28 05:09:34.650413
+current #epochs=50, #steps=64974
+
+start validation
+acc: 0.962829
+train_loss: 1.636781
+valid_loss: 0.138062
+Epoch-50 lr: 1.953125e-06
+epoch 50 training time: 388.928
+---------------
+2026-11-28 05:16:03.578269
+current #epochs=51, #steps=66300
+
+start validation
+acc: 0.963431
+train_loss: 1.636858
+valid_loss: 0.139469
+Epoch-51 lr: 1.953125e-06
+epoch 51 training time: 388.777
+---------------
+2026-11-28 05:22:32.355307
+current #epochs=52, #steps=67626
+
+start validation
+acc: 0.962930
+train_loss: 1.629808
+valid_loss: 0.137716
+Epoch-52 lr: 1.953125e-06
+epoch 52 training time: 389.065
+---------------
+2026-11-28 05:29:01.420547
+current #epochs=53, #steps=68952
+
+start validation
+acc: 0.962328
+train_loss: 1.632167
+valid_loss: 0.138435
+Epoch-53 lr: 1.953125e-06
+epoch 53 training time: 388.807
+---------------
+2026-11-28 05:35:30.228219
+current #epochs=54, #steps=70278
+
+start validation
+acc: 0.963130
+train_loss: 1.633392
+valid_loss: 0.138286
+Epoch-54 lr: 1.953125e-06
+epoch 54 training time: 388.743
+---------------
+2026-11-28 05:41:58.971243
+current #epochs=55, #steps=71604
+
+start validation
+acc: 0.963030
+train_loss: 1.632897
+valid_loss: 0.138374
+Epoch-55 lr: 9.765625e-07
+epoch 55 training time: 388.990
+---------------
+2026-11-28 05:48:27.961829
+current #epochs=56, #steps=72930
+
+start validation
+acc: 0.962429
+train_loss: 1.634429
+valid_loss: 0.138606
+Epoch-56 lr: 9.765625e-07
+epoch 56 training time: 388.856
+---------------
+2026-11-28 05:54:56.817914
+current #epochs=57, #steps=74256
+
+start validation
+acc: 0.962529
+train_loss: 1.632734
+valid_loss: 0.138583
+Epoch-57 lr: 9.765625e-07
+epoch 57 training time: 388.203
+---------------
+2026-11-28 06:01:25.021620
+current #epochs=58, #steps=75582
+
+start validation
+acc: 0.962930
+train_loss: 1.628880
+valid_loss: 0.138504
+Epoch-58 lr: 9.765625e-07
+epoch 58 training time: 388.598
+---------------
+2026-11-28 06:07:53.619672
+current #epochs=59, #steps=76908
+
+start validation
+acc: 0.963130
+train_loss: 1.626723
+valid_loss: 0.138321
+Epoch-59 lr: 9.765625e-07
+epoch 59 training time: 388.536
+---------------
+2026-11-28 06:14:22.156482
+current #epochs=60, #steps=78234
+
+start validation
+acc: 0.962729
+train_loss: 1.622381
+valid_loss: 0.138244
+Epoch-60 lr: 4.8828125e-07
+epoch 60 training time: 388.406
+---------------
+2026-11-28 06:20:50.562854
+current #epochs=61, #steps=79560
+
+start validation
+acc: 0.962629
+train_loss: 1.630341
+valid_loss: 0.138912
+Epoch-61 lr: 4.8828125e-07
+epoch 61 training time: 388.786
+---------------
+2026-11-28 06:27:19.349367
+current #epochs=62, #steps=80886
+
+start validation
+acc: 0.962529
+train_loss: 1.629513
+valid_loss: 0.139311
+Epoch-62 lr: 4.8828125e-07
+epoch 62 training time: 388.804
+---------------
+2026-11-28 06:33:48.153707
+current #epochs=63, #steps=82212
+
+start validation
+acc: 0.963631
+train_loss: 1.627843
+valid_loss: 0.138866
+Epoch-63 lr: 4.8828125e-07
+epoch 63 training time: 388.404
+---------------
+2026-11-28 06:40:16.558500
+current #epochs=64, #steps=83538
+
+start validation
+acc: 0.963330
+train_loss: 1.633024
+valid_loss: 0.138094
+Epoch-64 lr: 4.8828125e-07
+epoch 64 training time: 388.481
+---------------
+2026-11-28 06:46:45.040078
+current #epochs=65, #steps=84864
+
+start validation
+acc: 0.962629
+train_loss: 1.628906
+valid_loss: 0.138677
+Epoch-65 lr: 2.44140625e-07
+epoch 65 training time: 388.498
+---------------
+2026-11-28 06:53:13.538849
+current #epochs=66, #steps=86190
+
+start validation
+acc: 0.962829
+train_loss: 1.627804
+valid_loss: 0.139009
+Epoch-66 lr: 2.44140625e-07
+epoch 66 training time: 388.427
+---------------
+2026-11-28 06:59:41.966007
+current #epochs=67, #steps=87516
+
+start validation
+acc: 0.963130
+train_loss: 1.632451
+valid_loss: 0.138621
+Epoch-67 lr: 2.44140625e-07
+epoch 67 training time: 388.359
+---------------
+2026-11-28 07:06:10.325056
+current #epochs=68, #steps=88842
+
+start validation
+acc: 0.963130
+train_loss: 1.632604
+valid_loss: 0.138577
+Epoch-68 lr: 2.44140625e-07
+epoch 68 training time: 388.742
+---------------
+2026-11-28 07:12:39.068043
+current #epochs=69, #steps=90168
+
+start validation
+acc: 0.962228
+train_loss: 1.628249
+valid_loss: 0.138132
+Epoch-69 lr: 2.44140625e-07
+epoch 69 training time: 388.249
+---------------
+2026-11-28 07:19:07.317346
+current #epochs=70, #steps=91494
+
+start validation
+acc: 0.962529
+train_loss: 1.626339
+valid_loss: 0.136788
+Epoch-70 lr: 1.220703125e-07
+epoch 70 training time: 388.774
+---------------
+2026-11-28 07:25:36.092091
+current #epochs=71, #steps=92820
+
+start validation
+acc: 0.962328
+train_loss: 1.638065
+valid_loss: 0.138475
+Epoch-71 lr: 1.220703125e-07
+epoch 71 training time: 388.727
+---------------
+2026-11-28 07:32:04.819146
+current #epochs=72, #steps=94146
+
+start validation
+acc: 0.962930
+train_loss: 1.630004
+valid_loss: 0.139529
+Epoch-72 lr: 1.220703125e-07
+epoch 72 training time: 388.859
+---------------
+2026-11-28 07:38:33.678243
+current #epochs=73, #steps=95472
+
+start validation
+acc: 0.963130
+train_loss: 1.630245
+valid_loss: 0.138503
+Epoch-73 lr: 1.220703125e-07
+epoch 73 training time: 388.869
+---------------
+2026-11-28 07:45:02.547834
+current #epochs=74, #steps=96798
+
+start validation
+acc: 0.962829
+train_loss: 1.630103
+valid_loss: 0.138691
+Epoch-74 lr: 1.220703125e-07
+epoch 74 training time: 388.616
+---------------
+2026-11-28 07:51:31.164534
+current #epochs=75, #steps=98124
+
+start validation
+acc: 0.962629
+train_loss: 1.632546
+valid_loss: 0.137782
+Epoch-75 lr: 6.103515625e-08
+epoch 75 training time: 388.420
+---------------
+2026-11-28 07:57:59.584394
+current #epochs=76, #steps=99450
+
+start validation
+acc: 0.962228
+train_loss: 1.634132
+valid_loss: 0.137968
+Epoch-76 lr: 6.103515625e-08
+epoch 76 training time: 388.693
+---------------
+2026-11-28 08:04:28.278080
+current #epochs=77, #steps=100776
+
+start validation
+acc: 0.962128
+train_loss: 1.636367
+valid_loss: 0.138255
+Epoch-77 lr: 6.103515625e-08
+epoch 77 training time: 388.603
+---------------
+2026-11-28 08:10:56.880903
+current #epochs=78, #steps=102102
+
+start validation
+acc: 0.962829
+train_loss: 1.634915
+valid_loss: 0.138124
+Epoch-78 lr: 6.103515625e-08
+epoch 78 training time: 388.554
+---------------
+2026-11-28 08:17:25.435126
+current #epochs=79, #steps=103428
+
+start validation
+acc: 0.963230
+train_loss: 1.628048
+valid_loss: 0.138314
+Epoch-79 lr: 6.103515625e-08
+epoch 79 training time: 388.586
+---------------
+2026-11-28 08:23:54.021284
+current #epochs=80, #steps=104754
+
+start validation
+acc: 0.963030
+train_loss: 1.632161
+valid_loss: 0.138789
+Epoch-80 lr: 3.0517578125e-08
+epoch 80 training time: 388.635
+---------------
+2026-11-28 08:30:22.656179
+current #epochs=81, #steps=106080
+
+start validation
+acc: 0.962829
+train_loss: 1.631026
+valid_loss: 0.137813
+Epoch-81 lr: 3.0517578125e-08
+epoch 81 training time: 388.183
+---------------
+2026-11-28 08:36:50.839513
+current #epochs=82, #steps=107406
+
+start validation
+acc: 0.963130
+train_loss: 1.633998
+valid_loss: 0.138103
+Epoch-82 lr: 3.0517578125e-08
+epoch 82 training time: 388.395
+---------------
+2026-11-28 08:43:19.234681
+current #epochs=83, #steps=108732
+
+start validation
+acc: 0.962328
+train_loss: 1.634855
+valid_loss: 0.138532
+Epoch-83 lr: 3.0517578125e-08
+epoch 83 training time: 388.150
+---------------
+2026-11-28 08:49:47.385282
+current #epochs=84, #steps=110058
+
+start validation
+acc: 0.962529
+train_loss: 1.629322
+valid_loss: 0.137690
+Epoch-84 lr: 3.0517578125e-08
+epoch 84 training time: 388.411
+---------------
+2026-11-28 08:56:15.796115
+current #epochs=85, #steps=111384
+
+start validation
+acc: 0.962729
+train_loss: 1.634095
+valid_loss: 0.139279
+Epoch-85 lr: 1.52587890625e-08
+epoch 85 training time: 388.512
+---------------
+2026-11-28 09:02:44.308682
+current #epochs=86, #steps=112710
+
+start validation
+acc: 0.962529
+train_loss: 1.626083
+valid_loss: 0.137898
+Epoch-86 lr: 1.52587890625e-08
+epoch 86 training time: 388.377
+---------------
+2026-11-28 09:09:12.686058
+current #epochs=87, #steps=114036
+
+start validation
+acc: 0.963130
+train_loss: 1.635750
+valid_loss: 0.138805
+Epoch-87 lr: 1.52587890625e-08
+epoch 87 training time: 388.286
+---------------
+2026-11-28 09:15:40.972168
+current #epochs=88, #steps=115362
+
+start validation
+acc: 0.962629
+train_loss: 1.632793
+valid_loss: 0.138709
+Epoch-88 lr: 1.52587890625e-08
+epoch 88 training time: 388.424
+---------------
+2026-11-28 09:22:09.396827
+current #epochs=89, #steps=116688
+
+start validation
+acc: 0.963130
+train_loss: 1.627460
+valid_loss: 0.138855
+Epoch-89 lr: 1.52587890625e-08
+epoch 89 training time: 388.485
+---------------
+2026-11-28 09:28:37.882251
+current #epochs=90, #steps=118014
+
+start validation
+acc: 0.963030
+train_loss: 1.628064
+valid_loss: 0.138318
+Epoch-90 lr: 7.62939453125e-09
+epoch 90 training time: 388.521
+---------------
+2026-11-28 09:35:06.403912
+current #epochs=91, #steps=119340
+
+start validation
+acc: 0.963431
+train_loss: 1.626744
+valid_loss: 0.138681
+Epoch-91 lr: 7.62939453125e-09
+epoch 91 training time: 388.951
+---------------
+2026-11-28 09:41:35.355293
+current #epochs=92, #steps=120666
+
+start validation
+acc: 0.962429
+train_loss: 1.629387
+valid_loss: 0.138393
+Epoch-92 lr: 7.62939453125e-09
+epoch 92 training time: 388.327
+---------------
+2026-11-28 09:48:03.682940
+current #epochs=93, #steps=121992
+
+start validation
+acc: 0.962028
+train_loss: 1.630403
+valid_loss: 0.137909
+Epoch-93 lr: 7.62939453125e-09
+epoch 93 training time: 388.836
+---------------
+2026-11-28 09:54:32.519035
+current #epochs=94, #steps=123318
+
+start validation
+acc: 0.962829
+train_loss: 1.626246
+valid_loss: 0.138396
+Epoch-94 lr: 7.62939453125e-09
+epoch 94 training time: 385.571
+---------------
+2026-11-28 10:00:58.090558
+current #epochs=95, #steps=124644
+
+start validation
+acc: 0.963531
+train_loss: 1.628823
+valid_loss: 0.138316
+Epoch-95 lr: 3.814697265625e-09
+epoch 95 training time: 381.054
+---------------
+2026-11-28 10:07:19.144693
+current #epochs=96, #steps=125970
+
+start validation
+acc: 0.963130
+train_loss: 1.629768
+valid_loss: 0.139909
+Epoch-96 lr: 3.814697265625e-09
+epoch 96 training time: 382.050
+---------------
+2026-11-28 10:13:41.195181
+current #epochs=97, #steps=127296
+
+start validation
+acc: 0.962629
+train_loss: 1.634817
+valid_loss: 0.137901
+Epoch-97 lr: 3.814697265625e-09
+epoch 97 training time: 388.540
+---------------
+2026-11-28 10:20:09.735075
+current #epochs=98, #steps=128622
+
+start validation
+acc: 0.963330
+train_loss: 1.637551
+valid_loss: 0.138343
+Epoch-98 lr: 3.814697265625e-09
+epoch 98 training time: 388.687
+---------------
+2026-11-28 10:26:38.422229
+current #epochs=99, #steps=129948
+
+start validation
+acc: 0.963230
+train_loss: 1.625766
+valid_loss: 0.138766
+Epoch-99 lr: 3.814697265625e-09
+epoch 99 training time: 388.640
+---------------
+2026-11-28 10:33:07.062893
+current #epochs=100, #steps=131274
+
+start validation
+acc: 0.963030
+train_loss: 1.633449
+valid_loss: 0.138536
+Epoch-100 lr: 1.9073486328125e-09
+epoch 100 training time: 388.753
+Loading best model for eval: ./exp/v2-kd-qanet_v2-s0/models/best_audio_model.pth
+---------------evaluate on the validation set---------------
+Accuracy: 0.963831
+AUC: 0.999416
+---------------the evaluation dataloader---------------
+now using following mask: 0 freq, 0 time
+now using mix-up with rate 0.000000
+now process speechcommands
+use dataset mean -6.846 and std 5.565 to normalize the input.
+number of classes is 35
+---------------evaluate on the test set---------------
+Accuracy: 0.961654
+AUC: 0.999553

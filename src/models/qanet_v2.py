@@ -19,11 +19,12 @@ Changes vs. v1:
      ~31% of all parameters.
   3. Longer temporal kernel (kt=5 by default) to widen the receptive
      field along time at almost no parameter cost.
-  4. A light conv stem (1 -> 16 channels, stride 2) before the first DAFB:
-     the Stage-1 router and CAM see 16 channels instead of the raw 1-channel
-     spectrogram, and halving T and F up front cuts FLOPs ~4x
-     (0.37 -> 0.09 GFLOPs). Measured on Jetson Nano (ONNX Runtime, CUDA EP):
-     9.8 ms vs 26.6 ms with a stride-1 stem and 24.2 ms for v1.
+  4. A light 3x3 conv stem (1 -> 16 channels, stride 1) before the first
+     DAFB, so the Stage-1 router and CAM see 16 channels instead of the raw
+     1-channel spectrogram (and the DW branches are not rank-1).
+     Jetson Nano (ONNX Runtime, CUDA EP): 26.6 ms. A stride-2 stem
+     (qanet_v2_s2) runs in 9.8 ms but KD no longer helps it, so the
+     stride-1 stem is the default.
   5. One configurable block for all ablations (`branches=`), so the full
      model and every ablation share exactly the same code path.
 """
@@ -180,7 +181,7 @@ class QANetLiteV2(nn.Module):
 
     def __init__(self, label_dim=35, input_tdim=128, input_fdim=128,
                  imagenet_pretrain=False, branches=ALL_BRANCHES,
-                 widths=(32, 64, 96), stem_ch=16, stem_stride=2, kt=5, kf=3,
+                 widths=(32, 64, 96), stem_ch=16, stem_stride=1, kt=5, kf=3,
                  axial='dw', dropout=0.3):
         """stem_ch=0 disables the stem; stem_stride=2 halves T and F before stage 1;
         axial='full' uses plain (kt x 1)/(1 x kf) convs instead of DW+PW."""
@@ -229,21 +230,28 @@ QANetLiteV2_nofreq = _variant('freq')
 QANetLiteV2_nocam = _variant('channel')
 
 def QANetLiteV2_wide(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
-    """Wider backup variant (48/96/128 channels, ~0.25M params, 12.0 ms on Nano)."""
+    """Wider stride-2 variant (48/96/128 channels, ~0.25M params, 12.0 ms on Nano)."""
     return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
-                       widths=(48, 96, 128), **kw)
+                       widths=(48, 96, 128), stem_stride=2, **kw)
 
 
-def QANetLiteV2_s1(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
-    """Earlier v2 draft with a stride-1 stem (slower on Nano; kept for reference)."""
+def QANetLiteV2_s2(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
+    """Stride-2 stem (variant B): 0.09 GFLOPs, 9.8 ms on Nano, but KD did not help it."""
     return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
-                       stem_stride=1, **kw)
+                       stem_stride=2, **kw)
+
+
+def QANetLiteV2_fstride(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
+    """Stem downsamples frequency only (stride (1, 2)): keeps full time resolution."""
+    return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
+                       stem_stride=(1, 2), **kw)
 
 
 V2_MODELS = {
     'qanet_v2': QANetLiteV2,
+    'qanet_v2_fstride': QANetLiteV2_fstride,
     'qanet_v2_wide': QANetLiteV2_wide,
-    'qanet_v2_s1': QANetLiteV2_s1,
+    'qanet_v2_s2': QANetLiteV2_s2,
     'qanet_v2_nolocal': QANetLiteV2_nolocal,
     'qanet_v2_notime': QANetLiteV2_notime,
     'qanet_v2_nofreq': QANetLiteV2_nofreq,
