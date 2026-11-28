@@ -30,6 +30,8 @@ p.add_argument('--batch_size', type=int, default=64)
 p.add_argument('--num_workers', type=int, default=4)
 p.add_argument('--temps', type=float, nargs='+', default=[1.0, 2.0, 3.0, 4.0],
                help='temperatures at which to report the softness of the teacher targets')
+p.add_argument('--ls', action='store_true',
+               help='also report soft targets after logit standardization (KD_LS=1)')
 args = p.parse_args()
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -50,18 +52,24 @@ for name, path in [('validation', args.data_val), ('test', args.data_eval)]:
     loader = torch.utils.data.DataLoader(ds, batch_size=args.batch_size, shuffle=False,
                                          num_workers=args.num_workers, pin_memory=True)
     correct = total = 0
-    entropies = {t: [] for t in args.temps}
-    top1 = {t: [] for t in args.temps}
+    modes = ['raw'] + (['ls'] if args.ls else [])
+    entropies = {(m, t): [] for m in modes for t in args.temps}
+    top1 = {(m, t): [] for m in modes for t in args.temps}
     with torch.no_grad():
         for x, y in loader:
             logits = teacher(x.to(device)).float()
             correct += (logits.argmax(1).cpu() == y.argmax(1)).sum().item()
             total += y.shape[0]
-            for t in args.temps:
-                prob = torch.softmax(logits / t, dim=1)
-                entropies[t].append(-(prob * prob.clamp_min(1e-12).log()).sum(1).cpu())
-                top1[t].append(prob.max(1).values.cpu())
+            for m in modes:
+                z = logits if m == 'raw' else (logits - logits.mean(1, keepdim=True)) / (logits.std(1, keepdim=True) + 1e-7)
+                for t in args.temps:
+                    prob = torch.softmax(z / t, dim=1)
+                    entropies[(m, t)].append(-(prob * prob.clamp_min(1e-12).log()).sum(1).cpu())
+                    top1[(m, t)].append(prob.max(1).values.cpu())
     print(f"[teacher] {name:<10} accuracy: {100.0 * correct / total:.2f}%  (n={total}; accuracy does not depend on T)")
-    for t in args.temps:
-        print(f"          T={t:<4g} soft targets: mean entropy {torch.cat(entropies[t]).mean():.3f} nats "
-              f"(max {np.log(args.n_class):.3f}), mean top-1 prob {torch.cat(top1[t]).mean():.3f}")
+    for m in modes:
+        label = 'raw logits' if m == 'raw' else 'standardized (KD_LS=1)'
+        print(f"          -- {label}")
+        for t in args.temps:
+            print(f"          T={t:<4g} soft targets: mean entropy {torch.cat(entropies[(m, t)]).mean():.3f} nats "
+                  f"(max {np.log(args.n_class):.3f}), mean top-1 prob {torch.cat(top1[(m, t)]).mean():.3f}")
