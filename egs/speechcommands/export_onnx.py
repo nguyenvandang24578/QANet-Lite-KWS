@@ -1,4 +1,5 @@
 import torch
+import inspect
 import os
 import sys
 import onnx
@@ -57,16 +58,25 @@ def export_to_onnx(model, checkpoint_path, output_name):
         dummy_input = torch.randn(1, 128, 128)
         
         # Exporting to ONNX format
+        # torch >= 2.9 defaults to the new dynamo exporter, which emits a newer
+        # opset/IR that the onnxruntime / TensorRT on Jetson Nano (JetPack 4.x)
+        # cannot load. Force the classic TorchScript exporter when available.
+        extra = {}
+        if 'dynamo' in inspect.signature(torch.onnx.export).parameters:
+            extra['dynamo'] = False
         torch.onnx.export(model, dummy_input, output_name, 
                           export_params=True, # Store the trained weights
                           opset_version=11,   # Ensure compatibility with older TensorRT/ONNX Runtime versions
                           do_constant_folding=True, # Optimize graph by folding constant nodes
                           input_names=['input'], 
-                          output_names=['output'])
+                          output_names=['output'],
+                          **extra)
         
         # Validation: Verify the integrity of the exported ONNX model
         onnx_model = onnx.load(output_name)
         onnx.checker.check_model(onnx_model)
+        print(f"   > ONNX IR version {onnx_model.ir_version}, opset "
+              f"{[o.version for o in onnx_model.opset_import if o.domain in ('', 'ai.onnx')]}")
         
         size_mb = os.path.getsize(output_name) / (1024 * 1024)
         print(f"   > SUCCESS! Model Size: {size_mb:.2f} MB\n")
@@ -81,10 +91,10 @@ if __name__ == '__main__':
     models_to_convert = [
         # QANet-Lite v2 (KD and scratch, seed 0)
         (QANetLiteV2(label_dim=35),
-         './exp/v2-kd-qanet_v2-s0/models/best_audio_model.pth',
+         './exp/v2b-kd-qanet_v2-s0/models/best_audio_model.pth',
          'models_onnx/qanet_v2_kd.onnx'),
         (QANetLiteV2(label_dim=35),
-         './exp/v2-scratch-qanet_v2-s0/models/best_audio_model.pth',
+         './exp/v2b-scratch-qanet_v2-s0/models/best_audio_model.pth',
          'models_onnx/qanet_v2_scratch.onnx'),
 
         # Custom CNN V1 (Knowledge Distillation)

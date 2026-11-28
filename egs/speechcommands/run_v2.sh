@@ -9,6 +9,7 @@
 # Train one QANet-Lite v2 configuration.
 # Usage: bash run_v2.sh <model> <kd:True|False> [seed]
 #   model: qanet_v2 | qanet_v2_nocam | qanet_v2_nolocal | qanet_v2_notime | qanet_v2_nofreq
+#          | qanet_v2_wide (backup, wider) | qanet_v2_s1 (old stride-1 stem draft)
 # Example: bash run_v2.sh qanet_v2 True 0
 set -e
 export TORCH_HOME=../../pretrained_models
@@ -27,7 +28,8 @@ timem=24
 mixup=0.5
 
 if [ "$kd" == "True" ]; then tag=kd; else tag=scratch; fi
-exp_dir=./exp/v2-${tag}-${model}-s${seed}
+# 'v2b' = v2 with the stride-2 stem (final). Older 'v2-*' dirs came from the stride-1 draft.
+exp_dir=./exp/v2b-${tag}-${model}-s${seed}
 if [ "$epoch" != "100" ]; then exp_dir=./exp/smoke-${tag}-${model}-e${epoch}; fi   # keep smoke tests out of the results
 
 if [ -f $exp_dir/eval_result.csv ]; then

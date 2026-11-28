@@ -62,3 +62,5 @@ Thumbs.db
 *.swp
 *.swo
 *~
+# ARM64 virtualenv (setup_arm64.sh)
+venv-qanet/

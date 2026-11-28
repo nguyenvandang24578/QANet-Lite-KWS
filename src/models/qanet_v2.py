@@ -19,8 +19,11 @@ Changes vs. v1:
      ~31% of all parameters.
   3. Longer temporal kernel (kt=5 by default) to widen the receptive
      field along time at almost no parameter cost.
-  4. A light conv stem (1 -> stem_ch) before the first DAFB, so
-     the Stage-1 router and CAM see more than a single input channel.
+  4. A light conv stem (1 -> 16 channels, stride 2) before the first DAFB:
+     the Stage-1 router and CAM see 16 channels instead of the raw 1-channel
+     spectrogram, and halving T and F up front cuts FLOPs ~4x
+     (0.37 -> 0.09 GFLOPs). Measured on Jetson Nano (ONNX Runtime, CUDA EP):
+     9.8 ms vs 26.6 ms with a stride-1 stem and 24.2 ms for v1.
   5. One configurable block for all ablations (`branches=`), so the full
      model and every ablation share exactly the same code path.
 """
@@ -30,6 +33,15 @@ import torch.nn as nn
 from .my_cnn import CAM
 
 ALL_BRANCHES = ('local', 'time', 'freq', 'channel')
+
+
+def _full_conv(in_ch, out_ch, kernel, padding):
+    """Plain conv + BN + ReLU (one kernel launch; faster than DW+PW on small GPUs)."""
+    return nn.Sequential(
+        nn.Conv2d(in_ch, out_ch, kernel_size=kernel, padding=padding, bias=False),
+        nn.BatchNorm2d(out_ch),
+        nn.ReLU(inplace=True),
+    )
 
 
 def _dw_sep(in_ch, out_ch, kernel, padding):
@@ -56,7 +68,7 @@ class DynamicAxialFusionBlock(nn.Module):
         r: CAM reduction ratio.
     """
 
-    def __init__(self, in_ch, out_ch, branches=ALL_BRANCHES, kt=5, kf=3, r=4):
+    def __init__(self, in_ch, out_ch, branches=ALL_BRANCHES, kt=5, kf=3, r=4, axial='dw'):
         super().__init__()
         branches = tuple(branches)
         unknown = set(branches) - set(ALL_BRANCHES)
@@ -65,10 +77,13 @@ class DynamicAxialFusionBlock(nn.Module):
         self.branch_names = branches
 
         safe_r = max(1, min(r, in_ch))
+        if axial not in ('dw', 'full'):
+            raise ValueError("axial must be 'dw' or 'full'")
+        axial_conv = _dw_sep if axial == 'dw' else _full_conv
         builders = {
             'local':   lambda: _dw_sep(in_ch, out_ch, (3, 3), (1, 1)),
-            'time':    lambda: _dw_sep(in_ch, out_ch, (kt, 1), (kt // 2, 0)),
-            'freq':    lambda: _dw_sep(in_ch, out_ch, (1, kf), (0, kf // 2)),
+            'time':    lambda: axial_conv(in_ch, out_ch, (kt, 1), (kt // 2, 0)),
+            'freq':    lambda: axial_conv(in_ch, out_ch, (1, kf), (0, kf // 2)),
             'channel': lambda: nn.Sequential(
                 CAM(in_ch, r=safe_r),
                 nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
@@ -165,16 +180,22 @@ class QANetLiteV2(nn.Module):
 
     def __init__(self, label_dim=35, input_tdim=128, input_fdim=128,
                  imagenet_pretrain=False, branches=ALL_BRANCHES,
-                 widths=(32, 64, 96), stem_ch=16, kt=5, kf=3, dropout=0.3):
+                 widths=(32, 64, 96), stem_ch=16, stem_stride=2, kt=5, kf=3,
+                 axial='dw', dropout=0.3):
+        """stem_ch=0 disables the stem; stem_stride=2 halves T and F before stage 1;
+        axial='full' uses plain (kt x 1)/(1 x kf) convs instead of DW+PW."""
         super().__init__()
-        self.stem = nn.Sequential(
-            nn.Conv2d(1, stem_ch, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(stem_ch),
-            nn.ReLU(inplace=True),
-        )
-        stages, in_ch = [], stem_ch
+        if stem_ch > 0:
+            self.stem = nn.Sequential(
+                nn.Conv2d(1, stem_ch, kernel_size=3, stride=stem_stride, padding=1, bias=False),
+                nn.BatchNorm2d(stem_ch),
+                nn.ReLU(inplace=True),
+            )
+        else:
+            self.stem = nn.Identity()
+        stages, in_ch = [], (stem_ch if stem_ch > 0 else 1)
         for out_ch in widths:
-            stages += [DynamicAxialFusionBlock(in_ch, out_ch, branches, kt=kt, kf=kf),
+            stages += [DynamicAxialFusionBlock(in_ch, out_ch, branches, kt=kt, kf=kf, axial=axial),
                        AxisInteractiveDownsample(out_ch, out_ch)]
             in_ch = out_ch
         self.stages = nn.Sequential(*stages)
@@ -207,8 +228,22 @@ QANetLiteV2_notime = _variant('time')
 QANetLiteV2_nofreq = _variant('freq')
 QANetLiteV2_nocam = _variant('channel')
 
+def QANetLiteV2_wide(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
+    """Wider backup variant (48/96/128 channels, ~0.25M params, 12.0 ms on Nano)."""
+    return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
+                       widths=(48, 96, 128), **kw)
+
+
+def QANetLiteV2_s1(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
+    """Earlier v2 draft with a stride-1 stem (slower on Nano; kept for reference)."""
+    return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
+                       stem_stride=1, **kw)
+
+
 V2_MODELS = {
     'qanet_v2': QANetLiteV2,
+    'qanet_v2_wide': QANetLiteV2_wide,
+    'qanet_v2_s1': QANetLiteV2_s1,
     'qanet_v2_nolocal': QANetLiteV2_nolocal,
     'qanet_v2_notime': QANetLiteV2_notime,
     'qanet_v2_nofreq': QANetLiteV2_nofreq,

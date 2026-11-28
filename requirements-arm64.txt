@@ -12,3 +12,4 @@ soundfile            # wav decoding (torchaudio >= 2.9 no longer decodes audio i
 tqdm
 wget
 matplotlib
+onnx                 # export_onnx.py (export for Jetson Nano)

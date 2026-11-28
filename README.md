@@ -8,7 +8,7 @@ An ultra-lightweight CNN with attention mechanisms for Keyword Spotting (KWS) on
 
 ## Architecture
 
-![QANet-Lite Architecture](img/overall.png)
+![QANet-Lite v2 Architecture](img/architecture_v2_redesign.svg)
 
 ### Core Modules
 
@@ -45,6 +45,33 @@ Input (B, 1, 128, 128) — Mel-Spectrogram
 | Alpha | 0.5 |
 | Temperature | 3.0 |
 | Loss | `(1-α) × CE(student, labels) + α × KL(student/T, teacher/T) × T²` |
+
+## QANet-Lite v2
+
+`src/models/qanet_v2.py` — a revised version that keeps the same design
+(AST → student KD) built from two blocks:
+
+- **Dynamic Axial Fusion Block (DAFB)** — Local / Time / Freq / CAM branches
+  fused by an input-dependent softmax router (`QuadAxialBlock` in v1).
+- **Axis-Interactive Downsample (AID)** — stride-2 reduction with cross-axis
+  time ↔ frequency gating (`CrossAxisDownsample` in v1).
+
+| | v1 (`my_cnn`) | v2 (`qanet_v2`) |
+|---|---|---|
+| Axis convention | Time/Freq kernels attached to the wrong names | Input `(B, 1, T, F)`; Time = `kt×1`, Freq = `1×kf` |
+| Time / Freq branches | Full conv `1×3` / `3×1` | Depthwise-separable, `5×1` / `1×3` |
+| Stage-1 input | Raw 1-channel spectrogram, 128×128 | Conv stem 1→16, **stride 2** (64×64; router/CAM see 16 channels) |
+| Ablations | Separate hand-written classes | One block, `branches=` argument |
+| Params / FLOPs | 0.160 M / 0.40 G | 0.131 M / 0.09 G |
+| Jetson Nano latency / power (ONNX Runtime, CUDA EP) | 24.2 ms / 6.08 W | 9.8 ms / 6.03 W |
+
+Train everything (scratch, KD, 4 KD ablations × 3 seeds) and summarise:
+
+```bash
+cd egs/speechcommands
+bash run_v2_all.sh          # or: bash run_v2.sh qanet_v2 True 0
+python3 summarize_v2.py
+```
 
 ## Repository Structure
 
