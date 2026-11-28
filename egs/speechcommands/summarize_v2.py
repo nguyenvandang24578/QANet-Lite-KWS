@@ -8,7 +8,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 runs = defaultdict(list)
 for f in glob.glob(os.path.join(here, 'exp', 'v2b-*', 'eval_result.csv')):
     name = os.path.basename(os.path.dirname(f))
-    key = re.sub(r'-s\d+$', '', name)
+    key = re.sub(r'-s\d+', '', name)   # group seeds; keeps any -a<alpha>-T<temp> suffix
     runs[key].append(np.loadtxt(f)[2] * 100)
 
 print(f"{'config':<32}{'n':>3}{'test acc (%)':>20}")

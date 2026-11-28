@@ -28,6 +28,8 @@ p.add_argument('--label_csv', default='./data/speechcommands_class_labels_indice
 p.add_argument('--n_class', type=int, default=35)
 p.add_argument('--batch_size', type=int, default=64)
 p.add_argument('--num_workers', type=int, default=4)
+p.add_argument('--temps', type=float, nargs='+', default=[1.0, 2.0, 3.0, 4.0],
+               help='temperatures at which to report the softness of the teacher targets')
 args = p.parse_args()
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -48,14 +50,18 @@ for name, path in [('validation', args.data_val), ('test', args.data_eval)]:
     loader = torch.utils.data.DataLoader(ds, batch_size=args.batch_size, shuffle=False,
                                          num_workers=args.num_workers, pin_memory=True)
     correct = total = 0
-    entropies = []
+    entropies = {t: [] for t in args.temps}
+    top1 = {t: [] for t in args.temps}
     with torch.no_grad():
         for x, y in loader:
             logits = teacher(x.to(device)).float()
             correct += (logits.argmax(1).cpu() == y.argmax(1)).sum().item()
             total += y.shape[0]
-            prob = torch.softmax(logits / 3.0, dim=1)          # same temperature as KD
-            entropies.append(-(prob * prob.clamp_min(1e-12).log()).sum(1).cpu())
-    ent = torch.cat(entropies)
-    print(f"[teacher] {name:<10} accuracy: {100.0 * correct / total:.2f}%  "
-          f"(n={total}, mean softmax(T=3) entropy {ent.mean():.3f} nats, max possible {np.log(args.n_class):.3f})")
+            for t in args.temps:
+                prob = torch.softmax(logits / t, dim=1)
+                entropies[t].append(-(prob * prob.clamp_min(1e-12).log()).sum(1).cpu())
+                top1[t].append(prob.max(1).values.cpu())
+    print(f"[teacher] {name:<10} accuracy: {100.0 * correct / total:.2f}%  (n={total}; accuracy does not depend on T)")
+    for t in args.temps:
+        print(f"          T={t:<4g} soft targets: mean entropy {torch.cat(entropies[t]).mean():.3f} nats "
+              f"(max {np.log(args.n_class):.3f}), mean top-1 prob {torch.cat(top1[t]).mean():.3f}")
