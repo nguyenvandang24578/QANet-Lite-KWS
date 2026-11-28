@@ -5,6 +5,17 @@
 # @Email   : yuangong@mit.edu
 # @File    : run.py
 # Modified by [Dao Tuan Dat Vo] in 2026 for the MicroKWS-Net project.
+
+# Limit BLAS/OpenMP threads per process BEFORE numpy/torch are imported.
+# Each DataLoader worker otherwise spawns one thread per CPU core; with several
+# workers (and several runs) on many-core ARM machines such as DGX Spark /
+# ASUS GX10 this oversubscribes the CPU and training appears to hang at step 0.
+# setdefault: an explicit value exported in the shell still wins.
+import os
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+             "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import random
 import os
