@@ -16,6 +16,25 @@ import numpy as np
 import torch
 import torch.nn.functional
 from torch.utils.data import Dataset
+
+try:
+    import soundfile as sf
+except ImportError:  # fall back to torchaudio's own decoder
+    sf = None
+
+
+def load_audio(path):
+    """Load a wav file as (channels, samples) float32 in [-1, 1] plus sample rate.
+
+    torchaudio >= 2.9 removed its own decoders (torchaudio.load needs TorchCodec +
+    FFmpeg), which is awkward on aarch64 machines such as DGX Spark / ASUS GX10.
+    soundfile returns exactly the same values as the old torchaudio.load
+    (int16 / 32768), so features are unchanged across machines.
+    """
+    if sf is not None:
+        data, sr = sf.read(path, dtype='float32', always_2d=True)   # (samples, channels)
+        return torch.from_numpy(data.T.copy()), sr
+    return torchaudio.load(path)
 import random
 
 def make_index_dict(label_csv):
@@ -98,12 +117,12 @@ class AudiosetDataset(Dataset):
     def _wav2fbank(self, filename, filename2=None):
         # mixup
         if filename2 == None:
-            waveform, sr = torchaudio.load(filename)
+            waveform, sr = load_audio(filename)
             waveform = waveform - waveform.mean()
         # mixup
         else:
-            waveform1, sr = torchaudio.load(filename)
-            waveform2, _ = torchaudio.load(filename2)
+            waveform1, sr = load_audio(filename)
+            waveform2, _ = load_audio(filename2)
 
             waveform1 = waveform1 - waveform1.mean()
             waveform2 = waveform2 - waveform2.mean()

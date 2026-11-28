@@ -1,10 +1,13 @@
 """
 QANet-Lite v2 — Quad-Axial Lightweight Attention Network (revised).
 
-Same design principles as v1 (my_cnn.MyStudentCNN):
-  * QuadAxialBlock: Local / Time / Frequency / Channel(CAM) branches
-    fused by an input-dependent softmax router.
-  * CrossAxisDownsample: unchanged from v1.
+Two main building blocks:
+  * Dynamic Axial Fusion Block (DAFB): Local / Time / Frequency /
+    Channel(CAM) branches fused by an input-dependent softmax router
+    (QuadAxialBlock in v1).
+  * Axis-Interactive Downsample (AID): stride-2 reduction with cross-axis
+    gating between time and frequency (CrossAxisDownsample in v1,
+    same computation).
 
 Changes vs. v1:
   1. Axis convention made explicit and correct. Input is (B, 1, T, F):
@@ -16,7 +19,7 @@ Changes vs. v1:
      ~31% of all parameters.
   3. Longer temporal kernel (kt=5 by default) to widen the receptive
      field along time at almost no parameter cost.
-  4. A light conv stem (1 -> stem_ch) before the first QuadAxialBlock, so
+  4. A light conv stem (1 -> stem_ch) before the first DAFB, so
      the Stage-1 router and CAM see more than a single input channel.
   5. One configurable block for all ablations (`branches=`), so the full
      model and every ablation share exactly the same code path.
@@ -24,7 +27,7 @@ Changes vs. v1:
 import torch
 import torch.nn as nn
 
-from .my_cnn import CAM, CrossAxisDownsample
+from .my_cnn import CAM
 
 ALL_BRANCHES = ('local', 'time', 'freq', 'channel')
 
@@ -40,8 +43,10 @@ def _dw_sep(in_ch, out_ch, kernel, padding):
     )
 
 
-class QuadAxialBlockV2(nn.Module):
-    """Parallel axial branches fused by a per-sample softmax router.
+class DynamicAxialFusionBlock(nn.Module):
+    """Dynamic Axial Fusion Block (DAFB).
+
+    Parallel axial branches fused by a per-sample softmax router.
 
     Args:
         in_ch, out_ch: channels.
@@ -93,6 +98,68 @@ class QuadAxialBlockV2(nn.Module):
         return (w * feats).sum(dim=1) + self.residual(x)
 
 
+class AxisInteractiveDownsample(nn.Module):
+    """Axis-Interactive Downsample (AID).
+
+    1. Depthwise-separable 3x3 conv, stride 2.
+    2. Depthwise time conv (3x1) and frequency conv (1x3).
+    3. Cross gating: the time path is modulated by a gate computed from the
+       frequency path and vice versa.
+    4. Fuse (1x1) + residual (max-pool + 1x1).
+    Submodule names match v1's CrossAxisDownsample, so state_dicts are
+    interchangeable.
+    """
+
+    def __init__(self, in_ch, out_ch):
+        super().__init__()
+        self.down = nn.Sequential(
+            nn.Conv2d(in_ch, in_ch, kernel_size=3, stride=2, padding=1,
+                      groups=in_ch, bias=False),
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch),
+            nn.ReLU(inplace=True),
+        )
+        # H = time, W = frequency
+        self.h_conv = nn.Sequential(   # along time
+            nn.Conv2d(out_ch, out_ch, kernel_size=(3, 1), padding=(1, 0),
+                      groups=out_ch, bias=False),
+            nn.BatchNorm2d(out_ch),
+        )
+        self.w_conv = nn.Sequential(   # along frequency
+            nn.Conv2d(out_ch, out_ch, kernel_size=(1, 3), padding=(0, 1),
+                      groups=out_ch, bias=False),
+            nn.BatchNorm2d(out_ch),
+        )
+        self.h_gate = nn.Sequential(   # per-time gate from the frequency path
+            nn.AdaptiveAvgPool2d((None, 1)),
+            nn.Conv2d(out_ch, out_ch, kernel_size=1, bias=False),
+            nn.Sigmoid(),
+        )
+        self.w_gate = nn.Sequential(   # per-frequency gate from the time path
+            nn.AdaptiveAvgPool2d((1, None)),
+            nn.Conv2d(out_ch, out_ch, kernel_size=1, bias=False),
+            nn.Sigmoid(),
+        )
+        self.fuse = nn.Sequential(
+            nn.Conv2d(out_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch),
+            nn.ReLU(inplace=True),
+        )
+        self.residual = nn.Sequential(
+            nn.MaxPool2d(kernel_size=2, stride=2),
+            nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False),
+            nn.BatchNorm2d(out_ch),
+        )
+
+    def forward(self, x):
+        d = self.down(x)
+        h = self.h_conv(d)
+        w = self.w_conv(d)
+        h_out = h * self.h_gate(w)
+        w_out = w * self.w_gate(h)
+        return self.fuse(h_out + w_out) + self.residual(x)
+
+
 class QANetLiteV2(nn.Module):
     """QANet-Lite v2. Input (B, T, F) or (B, 1, T, F) log-Mel fbank."""
 
@@ -107,8 +174,8 @@ class QANetLiteV2(nn.Module):
         )
         stages, in_ch = [], stem_ch
         for out_ch in widths:
-            stages += [QuadAxialBlockV2(in_ch, out_ch, branches, kt=kt, kf=kf),
-                       CrossAxisDownsample(out_ch, out_ch)]
+            stages += [DynamicAxialFusionBlock(in_ch, out_ch, branches, kt=kt, kf=kf),
+                       AxisInteractiveDownsample(out_ch, out_ch)]
             in_ch = out_ch
         self.stages = nn.Sequential(*stages)
         self.pool = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten())
