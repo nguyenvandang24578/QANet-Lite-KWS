@@ -7,7 +7,7 @@ import os
 import datetime
 sys.path.append(os.path.dirname(os.path.dirname(sys.path[0])))
 from utilities import *
-from utilities.losses import cross_entropy_with_targets
+from utilities.losses import cross_entropy_with_targets, legacy_argmax_cross_entropy
 from utilities.schedulers import build_lr_scheduler
 import time
 import torch
@@ -62,6 +62,8 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
     
     use_ls = bool(getattr(args, 'kd_ls', False))
     print(f'KD Configuration: Alpha={alpha}, Temperature={temp}, LogitStandardization={use_ls}')
+    if getattr(args, 'legacy_label_bug', False):
+        print('WARNING: --legacy_label_bug is ON (Mixup labels collapse to class 0, as in the original code)')
     
     # Loss function for learning from the Teacher (Soft targets)
     distill_loss_fn = nn.KLDivLoss(reduction='batchmean')
@@ -121,7 +123,10 @@ def train_kd(audio_model, teacher_model, train_loader, test_loader, args):
                 # --- C. CALCULATE LOSS (KD CORE) ---
                 
                 # 1. Supervised loss: preserve one-hot or soft Mixup labels.
-                loss_supervised = cross_entropy_with_targets(student_output, labels)
+                if getattr(args, 'legacy_label_bug', False):   # reproduce original (buggy) Mixup labels
+                    loss_supervised = legacy_argmax_cross_entropy(student_output, labels)
+                else:
+                    loss_supervised = cross_entropy_with_targets(student_output, labels)
 
                 # 2. Soft Loss: Student vs Teacher (Distilled Knowledge)
                 # KLDivLoss requirements: 

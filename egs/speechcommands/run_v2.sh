@@ -21,6 +21,7 @@ kd_alpha=${KD_ALPHA:-0.5}   # override: KD_ALPHA=0.3 bash run_v2.sh ...
 kd_temp=${KD_TEMP:-3.0}     # override: KD_TEMP=1.0 bash run_v2.sh ...
 lr_sched=${LR_SCHED:-multistep}   # override: LR_SCHED=cosine bash run_v2.sh ...
 if [ "${KD_LS:-0}" == "1" ]; then kd_ls=True; else kd_ls=False; fi   # KD_LS=1: logit standardization
+if [ "${LEGACY_BUG:-0}" == "1" ]; then legacy_bug=True; else legacy_bug=False; fi   # LEGACY_BUG=1: original Mixup label bug
 
 teacher_checkpoint=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
 dataset=speechcommands
@@ -37,6 +38,7 @@ exp_dir=./exp/v2-${tag}-${model}-s${seed}
 if [ "$kd" == "True" ] && { [ "$kd_alpha" != "0.5" ] || [ "$kd_temp" != "3.0" ]; }; then exp_dir=${exp_dir}-a${kd_alpha}-T${kd_temp}; fi
 if [ "$kd" == "True" ] && [ "$kd_ls" == "True" ]; then exp_dir=${exp_dir}-ls; fi
 if [ "$lr_sched" != "multistep" ]; then exp_dir=${exp_dir}-${lr_sched}; fi
+if [ "$legacy_bug" == "True" ]; then exp_dir=${exp_dir}-legacybug; fi
 if [ "$epoch" != "100" ]; then exp_dir=./exp/smoke-${tag}-${model}-e${epoch}; fi   # keep smoke tests out of the results
 
 if [ -f $exp_dir/eval_result.csv ]; then
@@ -61,6 +63,7 @@ CUDA_CACHE_DISABLE=1 python -W ignore ../../src/run.py --model ${model} --datase
 --kd_alpha ${kd_alpha} --kd_temp ${kd_temp} \
 --lr_sched ${lr_sched} \
 --kd_ls ${kd_ls} \
+--legacy_label_bug ${legacy_bug} \
 --kd_train ${kd} \
 --teacher_path ${teacher_checkpoint} \
 | tee $exp_dir/log.txt

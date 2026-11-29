@@ -10,7 +10,7 @@ import os
 import datetime
 sys.path.append(os.path.dirname(os.path.dirname(sys.path[0])))
 from utilities import *
-from utilities.losses import cross_entropy_with_targets
+from utilities.losses import cross_entropy_with_targets, legacy_argmax_cross_entropy
 from utilities.schedulers import build_lr_scheduler
 import time
 import torch
@@ -63,6 +63,8 @@ def train(audio_model, train_loader, test_loader, args):
         loss_fn = nn.CrossEntropyLoss()
     warmup = args.warmup
     scheduler = build_lr_scheduler(optimizer, args)
+    if getattr(args, 'legacy_label_bug', False):
+        print('WARNING: --legacy_label_bug is ON (Mixup labels collapse to class 0, as in the original code)')
     args.loss_fn = loss_fn
     print('now training with {:s}, main metrics: {:s}, loss function: {:s}, learning rate scheduler: {:s}'.format(str(args.dataset), str(main_metrics), str(loss_fn), str(scheduler)))
     print('The learning rate scheduler starts at {:d} epoch with decay rate of {:.3f} every {:d} epochs'.format(args.lrscheduler_start, args.lrscheduler_decay, args.lrscheduler_step))
@@ -129,7 +131,10 @@ def train(audio_model, train_loader, test_loader, args):
             with autocast():
                 audio_output = audio_model(audio_input)
                 if isinstance(loss_fn, torch.nn.CrossEntropyLoss):
-                    loss = cross_entropy_with_targets(audio_output, labels)
+                    if getattr(args, 'legacy_label_bug', False):   # reproduce original (buggy) Mixup labels
+                        loss = legacy_argmax_cross_entropy(audio_output, labels)
+                    else:
+                        loss = cross_entropy_with_targets(audio_output, labels)
                 else:
                     loss = loss_fn(audio_output, labels)
 
