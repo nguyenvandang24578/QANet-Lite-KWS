@@ -21,12 +21,20 @@ kd_alpha=${KD_ALPHA:-0.5}   # override: KD_ALPHA=0.3 bash run_v2.sh ...
 kd_temp=${KD_TEMP:-3.0}     # override: KD_TEMP=1.0 bash run_v2.sh ...
 lr_sched=${LR_SCHED:-multistep}   # override: LR_SCHED=cosine bash run_v2.sh ...
 if [ "${KD_LS:-0}" == "1" ]; then kd_ls=True; else kd_ls=False; fi   # KD_LS=1: logit standardization
+if [ "${WARMUP:-0}" == "1" ]; then warmup=True; else warmup=False; fi # WARMUP=1: 1000-step LR warmup
 if [ "${LEGACY_BUG:-0}" == "1" ]; then legacy_bug=True; else legacy_bug=False; fi   # LEGACY_BUG=1: original Mixup label bug
 
-teacher_checkpoint=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
+bce_teacher=./exp/test-speechcommands-f10-t10-pTrue-b32-lr2.5e-4-decoupe/models/best_audio_model.pth
+ce_teacher=./exp/ast-teacher-ce-f10-t10-b32-lr1e-4/models/best_audio_model.pth
+if [ "${TEACHER:-bce}" == "ce" ]; then
+  default_teacher=$ce_teacher
+else
+  default_teacher=$bce_teacher
+fi
+teacher_checkpoint=${TEACHER_CKPT:-$default_teacher}
 dataset=speechcommands
 lr=0.001
-epoch=${EPOCHS:-100}   # override for a quick smoke test: EPOCHS=1 bash run_v2.sh ...
+epoch=${EPOCHS:-100}   # override: EPOCHS=150 (longer training) or EPOCHS=1 (smoke test)
 batch_size=64
 freqm=24
 timem=24
@@ -35,11 +43,17 @@ mixup=0.5
 if [ "$kd" == "True" ]; then tag=kd; else tag=scratch; fi
 # v2 final = stride-1 stem (variant A). 'v2b-*' dirs are from the abandoned stride-2 default.
 exp_dir=./exp/v2-${tag}-${model}-s${seed}
+if [ "$kd" == "True" ] && [ "$teacher_checkpoint" != "$bce_teacher" ]; then exp_dir=${exp_dir}-tce; fi
 if [ "$kd" == "True" ] && { [ "$kd_alpha" != "0.5" ] || [ "$kd_temp" != "3.0" ]; }; then exp_dir=${exp_dir}-a${kd_alpha}-T${kd_temp}; fi
 if [ "$kd" == "True" ] && [ "$kd_ls" == "True" ]; then exp_dir=${exp_dir}-ls; fi
 if [ "$lr_sched" != "multistep" ]; then exp_dir=${exp_dir}-${lr_sched}; fi
+if [ "$warmup" == "True" ]; then exp_dir=${exp_dir}-wu; fi
 if [ "$legacy_bug" == "True" ]; then exp_dir=${exp_dir}-legacybug; fi
-if [ "$epoch" != "100" ]; then exp_dir=./exp/smoke-${tag}-${model}-e${epoch}; fi   # keep smoke tests out of the results
+if [ "$epoch" -lt 100 ]; then
+  exp_dir=./exp/smoke-${tag}-${model}-e${epoch}   # keep short smoke tests out of the results
+elif [ "$epoch" -gt 100 ]; then
+  exp_dir=${exp_dir}-e${epoch}
+fi
 
 if [ -f $exp_dir/eval_result.csv ]; then
   echo "Already finished: $exp_dir (delete it to re-run)"; exit 0
@@ -55,7 +69,7 @@ CUDA_CACHE_DISABLE=1 python -W ignore ../../src/run.py --model ${model} --datase
 --lr $lr --n-epochs ${epoch} --batch-size $batch_size --save_model True \
 --freqm $freqm --timem $timem --mixup ${mixup} --bal none \
 --dataset_mean -6.845978 --dataset_std 5.5654526 --audio_length 128 --noise True \
---metrics acc --loss CE --warmup False \
+--metrics acc --loss CE --warmup ${warmup} \
 --lrscheduler_start 10 --lrscheduler_step 5 --lrscheduler_decay 0.5 \
 --tstride 10 --fstride 10 --imagenet_pretrain False --audioset_pretrain False \
 --num-workers 4 \
