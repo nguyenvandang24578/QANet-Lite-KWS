@@ -20,6 +20,12 @@ def benchmark_onnx_with_dataloader(model_path, eval_loader):
         # Prioritize GPU execution (e.g., RTX 4050), fallback to CPU
         providers = ['CUDAExecutionProvider', 'CPUExecutionProvider']
         session = ort.InferenceSession(model_path, providers=providers)
+        active = session.get_providers()
+        print(f"Active execution providers: {active}")
+        if 'CUDAExecutionProvider' not in active and os.environ.get('ALLOW_CPU', '0') != '1':
+            print("   [ERROR] CUDAExecutionProvider is NOT active -> this would be a CPU measurement.")
+            print("           Fix CUDA/cuDNN for onnxruntime-gpu (or set ALLOW_CPU=1 to measure on CPU on purpose).")
+            return
         input_name = session.get_inputs()[0].name
         
         # --- GPU WARM-UP ---

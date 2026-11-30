@@ -32,6 +32,7 @@ p.add_argument('--per_class', type=int, default=150)
 p.add_argument('--perplexity', type=float, default=30.0)
 p.add_argument('--seed', type=int, default=0)
 p.add_argument('--out', default='fig4_tsne')
+p.add_argument('--cluster_labels', action='store_true', help='write each keyword in the middle of its cluster')
 args = p.parse_args()
 
 rng = np.random.default_rng(args.seed)
@@ -74,8 +75,11 @@ feats = np.stack(feats)
 print(f"{len(feats)} clips, feature dim {feats.shape[1]}, accuracy on these clips {100 * correct / len(feats):.2f}%")
 
 from sklearn.manifold import TSNE                   # noqa: E402
+# learning_rate='auto' only exists in scikit-learn >= 1.2; compute the same value by hand
+# (max(N / early_exaggeration / 4, 50)) so the script also runs on older versions.
+lr = max(len(feats) / 12.0 / 4.0, 50.0)
 emb = TSNE(n_components=2, perplexity=min(args.perplexity, len(feats) - 1), init='pca',
-           learning_rate='auto', random_state=args.seed).fit_transform(feats)
+           learning_rate=lr, random_state=args.seed).fit_transform(feats.astype(np.float64))
 
 # ---- plot ----
 import matplotlib                                   # noqa: E402
@@ -94,10 +98,11 @@ for k, kw in enumerate(args.keywords):
     pts = emb[labels == kw]
     ax.scatter(pts[:, 0], pts[:, 1], s=14, marker=MARKERS[k % 5], color=COLORS[k % 5],
                alpha=0.75, edgecolor='white', linewidth=0.4, label=kw.capitalize(), zorder=2)
-    cx, cy = np.median(pts, axis=0)
-    ax.annotate(kw.capitalize(), (cx, cy), fontsize=9, fontweight='bold', color=TEXT,
-                ha='center', va='center', zorder=4,
-                bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='none', alpha=0.8))
+    if args.cluster_labels:                         # optional name in the middle of each cluster
+        cx, cy = np.median(pts, axis=0)
+        ax.annotate(kw.capitalize(), (cx, cy), fontsize=9, fontweight='bold', color=TEXT,
+                    ha='center', va='center', zorder=4,
+                    bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='none', alpha=0.8))
 ax.set_xlabel('t-SNE dimension 1', color=TEXT)
 ax.set_ylabel('t-SNE dimension 2', color=TEXT)
 ax.set_title('t-SNE of QANet-Lite features', fontsize=10, color=TEXT, pad=8)
