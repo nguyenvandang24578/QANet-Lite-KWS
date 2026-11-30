@@ -64,3 +64,4 @@ Thumbs.db
 *~
 # ARM64 virtualenv (setup_arm64.sh)
 venv-qanet/
+egs/exp/
