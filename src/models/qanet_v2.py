@@ -213,13 +213,14 @@ class QANetLiteV2(nn.Module):
         return self.head(self.forward_features(x))
 
 
-def _variant(drop):
+def _variant(drop, stem_stride=1):
     keep = tuple(b for b in ALL_BRANCHES if b != drop)
 
     def build(label_dim=35, input_tdim=128, input_fdim=128, imagenet_pretrain=False, **kw):
+        kw.setdefault('stem_stride', stem_stride)
         return QANetLiteV2(label_dim, input_tdim, input_fdim, imagenet_pretrain,
                            branches=keep, **kw)
-    build.__name__ = f"QANetLiteV2_no{drop}"
+    build.__name__ = f"QANetLiteV2{'_s2' if stem_stride == 2 else ''}_no{drop}"
     return build
 
 
@@ -256,6 +257,11 @@ V2_MODELS = {
     'qanet_v2_notime': QANetLiteV2_notime,
     'qanet_v2_nofreq': QANetLiteV2_nofreq,
     'qanet_v2_nocam': QANetLiteV2_nocam,
+    # Ablations of the stride-2 model (qanet_v2_s2): same branches removed, stride-2 stem
+    'qanet_v2_s2_nolocal': _variant('local', stem_stride=2),
+    'qanet_v2_s2_notime': _variant('time', stem_stride=2),
+    'qanet_v2_s2_nofreq': _variant('freq', stem_stride=2),
+    'qanet_v2_s2_nocam': _variant('channel', stem_stride=2),
 }
 
 
